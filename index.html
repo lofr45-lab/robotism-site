@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotism</title>
+  <script>
+    /* تطبيق الوضع واللغة قبل الرسم لمنع الوميض */
+    (function () {
+      var r = document.documentElement, t, l;
+      try { t = localStorage.getItem("robotism-theme"); l = localStorage.getItem("robotism-lang"); } catch (e) {}
+      r.dataset.theme = t === "light" ? "light" : "dark";
+      r.lang = l === "en" ? "en" : "ar";
+      r.dir = r.lang === "en" ? "ltr" : "rtl";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#/" id="brand" aria-label="Robotism"></a>
+      <nav class="nav-links" id="navLinks"></nav>
+      <div class="nav-tools">
+        <button class="tool lang-btn" id="langBtn" type="button" aria-label="AR | EN">
+          <span data-l="ar">AR</span><i></i><span data-l="en">EN</span>
+        </button>
+        <button class="tool" id="themeBtn" type="button"></button>
+        <button class="tool menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="view"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span dir="ltr">Robotism</span>
+      <span class="tagline" id="footerTag"></span>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

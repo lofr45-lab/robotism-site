@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة سريعة: الدائرة — Robotism</title>
+<!-- الخط اختياري: بدون إنترنت يستخدم خط الجهاز ويشتغل الكويز كاملاً -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0D0F13; --panel:#14171D; --line:#262B34; --text:#F4F6F9; --muted:#9BA3B0; --red:#E51D26; --ok:#35C07A; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; line-height:1.7; min-height:100vh; }
+.wm { position:fixed; inset:-30%; z-index:0; transform:rotate(-28deg); direction:ltr; pointer-events:none; user-select:none; display:flex; flex-direction:column; justify-content:space-around; }
+.wm div { white-space:nowrap; font-size:28px; font-weight:600; letter-spacing:.32em; color:rgba(255,255,255,.03); }
+.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+.top > div { max-width:760px; margin:auto; padding:12px 18px; display:flex; align-items:center; gap:10px; }
+.brand { font-weight:700; letter-spacing:.14em; direction:ltr; margin-inline-end:auto; }
+.brand i { color:var(--red); font-style:normal; }
+main { position:relative; z-index:1; max-width:760px; margin:auto; padding:32px 18px 64px; }
+button, .link { font:inherit; cursor:pointer; color:var(--text); background:none; border:1px solid var(--line); border-radius:8px; padding:8px 16px; text-decoration:none; display:inline-block; }
+button:hover, .link:hover { border-color:var(--muted); }
+button:focus-visible, .link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.small { font-size:14px; padding:4px 12px; }
+.primary { background:var(--red); border-color:var(--red); font-weight:700; padding:11px 28px; }
+.kicker { color:var(--red); font-weight:600; font-size:15px; }
+h1 { font-size:clamp(30px,6vw,46px); line-height:1.35; }
+h2 { font-size:clamp(20px,4.2vw,27px); line-height:1.6; margin-top:10px; }
+.redline { width:64px; height:3px; background:var(--red); margin:18px 0; }
+.muted { color:var(--muted); }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.progress { height:3px; background:var(--line); margin-bottom:24px; }
+.progress span { display:block; height:100%; background:var(--red); }
+.options { margin-top:20px; display:grid; gap:10px; }
+.option { display:flex; align-items:center; gap:14px; width:100%; text-align:right; background:var(--panel); padding:13px 16px; }
+.option b { color:var(--muted); min-width:20px; }
+.option:disabled { cursor:default; color:var(--muted); }
+.option.correct { border-color:var(--ok); color:var(--text); }
+.option.correct b { color:var(--ok); }
+.option.wrong { border-color:var(--red); color:var(--text); }
+.option.wrong b { color:var(--red); }
+.feedback { margin-top:20px; background:var(--panel); border-radius:10px; border-right:3px solid var(--ok); padding:16px 18px; }
+.feedback.bad { border-color:var(--red); }
+.feedback.skip { border-color:var(--muted); }
+.feedback strong { display:block; font-size:18px; }
+code { font-family:"JetBrains Mono", Consolas, monospace; font-size:.9em; }
+bdi { unicode-bidi:isolate; }
+.score { display:grid; grid-template-columns:repeat(3,1fr); margin-top:22px; border-block:1px solid var(--line); }
+.score div { text-align:center; padding:16px 4px; }
+.score b { display:block; font-size:40px; line-height:1.2; }
+.summary { list-style:none; margin-top:24px; }
+.summary li { border-bottom:1px solid var(--line); padding:12px 0; display:grid; grid-template-columns:84px 1fr; gap:10px; }
+.summary .tag { font-weight:700; font-size:14px; }
+.summary .correct-t { color:var(--ok); } .summary .wrong-t { color:var(--red); } .summary .skipped-t { color:var(--muted); }
+.summary small { display:block; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<script>
+/* =====================================================================
+   QUIZ_CONFIG — لنسخ الكويز لقسم آخر غيّر هذا الكائن فقط.
+   - كل سؤال فيه خيار واحد correct:true، وكل خيار خاطئ له wrongWhy خاص به.
+   - ما بين العلامتين ` ` يظهر ككود من اليسار لليمين.
+   ===================================================================== */
+const QUIZ_CONFIG = {
+  sectionNumber: "03",
+  sectionTitle: "تصميم الدائرة الكهربائية وتوزيع البنات",
+  intro: "أسئلة قصيرة تتأكد بها من توزيع البنات وحماية القطع قبل ما توصل الكهرباء.",
+  guideUrl: "./index.html",   // العودة للدليل
+  skipUrl: "./index.html",    // تخطي الاختبار
+  questions: [
+    {
+      q: "على أي جهد نوصّل `VDD` في المايك `INMP441`؟",
+      rightWhy: "المايك يتغذى من `3.3V` فقط.",
+      options: [
+        { text: "`5V`", wrongWhy: "`3.3V` هو الصح لأن المايك مصمم عليه، أما `5V` فأعلى من حد تحمّله وممكن يتلفه." },
+        { text: "`GND`", wrongWhy: "`3.3V` هو الموجب الي يغذي `VDD`، أما `GND` فهو الطرف الراجع وله بن مستقل، وبه وحده ما تصل للمايك طاقة." },
+        { text: "`3.3V`", correct: true },
+        { text: "`GPIO 4`", wrongWhy: "`3.3V` مصدر تغذية ثابت، أما `GPIO 4` فبن إشارة محجوز لـ `WS` وما يصلح للتغذية." }
+      ]
+    },
+    {
+      q: "بن `L/R` في المايك، وين نوصله؟",
+      rightWhy: "توصيله بـ `GND` يثبت المايك على القناة اليسرى الي يقرأها الكود.",
+      options: [
+        { text: "`GND`", correct: true },
+        { text: "`3.3V`", wrongWhy: "`3.3V` يحوّل المايك للقناة اليمنى والكود يقرأ اليسرى، عشان كذا `GND` هو الصح." },
+        { text: "`GPIO 6`", wrongWhy: "`GPIO 6` مخصص لبيانات الصوت `SD`، أما `L/R` فاختيار ثابت للقناة ويتحدد بـ `GND`." },
+        { text: "نتركه بدون توصيل", wrongWhy: "لو تركته عائماً فالقناة غير مضمونة، أما ربطه بـ `GND` فيثبتها على اليسار دائماً." }
+      ]
+    },
+    {
+      q: "بن `VIN` في المضخم `MAX98357A` نوصله على…",
+      rightWhy: "`5V` يعطي المضخم قدرة كافية لتشغيل السماعة.",
+      options: [
+        { text: "`GPIO 9`", wrongWhy: "`5V` مصدر طاقة، أما `GPIO 9` فيرسل بيانات `DIN` فقط وما يقدر يغذي مضخم." },
+        { text: "`GND`", wrongWhy: "`VIN` يحتاج الطرف الموجب `5V`، أما `GND` فهو الأرضي الراجع وله بن منفصل." },
+        { text: "طرف السماعة", wrongWhy: "`5V` هو مصدر الطاقة، أما السماعة فتستقبل من المضخم وما تعطيه شي." },
+        { text: "`5V`", correct: true }
+      ]
+    },
+    {
+      q: "كيف نوصل طرفي السماعة؟",
+      rightWhy: "مخرج المضخم تفاضلي: الطرفان يذهبان إليه مباشرة.",
+      options: [
+        { text: "طرف على `+` والثاني على `GND`", wrongWhy: "الطرف الثاني مكانه `−` وليس `GND`، لأن مخرج `−` يتحرك مع الصوت، وربطه بالأرضي بدل ذلك ممكن يضر المضخم." },
+        { text: "على مخرجي `+` و`−` للمضخم مباشرة", correct: true },
+        { text: "بين `5V` و`GND`", wrongWhy: "مخرجا `+` و`−` يعطون إشارة صوت، أما `5V` و`GND` فجهد ثابت ما يطلع صوتاً وممكن يسخن ملف السماعة." },
+        { text: "على `DIN` و`GND`", wrongWhy: "الصوت المكبَّر يخرج من `+` و`−`، أما `DIN` فإشارة رقمية داخلة للمضخم ولا تحرك سماعة." }
+      ]
+    },
+    {
+      q: "ليش وصلنا المقاومة المتغيرة على `GPIO 1` (ضمن `ADC1`)؟",
+      rightWhy: "`ADC1` تقرأ القيم المتدرجة بأمان والواي فاي شغال.",
+      options: [
+        { text: "لأنه يطلّع `5V` للمقاومة", wrongWhy: "السبب هو أن `ADC1` لا يتعارض مع الواي فاي، أما `5V` فما يطلع من أي `GPIO`، والمقاومة أصلاً على `3.3V`." },
+        { text: "لأنه البن الوحيد الي يقرأ رقمياً", wrongWhy: "أغلب بنات `GPIO` تقرأ رقمياً، لكننا نحتاج قراءة تناظرية متدرجة من `ADC1` تشتغل مع الواي فاي." },
+        { text: "لأن `ADC1` يشتغل بأمان مع الواي فاي", correct: true },
+        { text: "لأنه يقوّي صوت السماعة", wrongWhy: "`GPIO 1` يقرأ موضع المقبض فقط، أما التقوية فمن المضخم. اختياره بسبب توافق `ADC1` مع الواي فاي." }
+      ]
+    },
+    {
+      q: "ليش لازم أرضي مشترك `GND` بين كل القطع؟",
+      rightWhy: "الأرضي المشترك نقطة مرجعية واحدة تفهم بها القطع إشارات بعض.",
+      options: [
+        { text: "عشان يزيد جهد `3.3V`", wrongWhy: "فايدته توحيد مرجع الإشارة، أما رفع الجهد فما يسويه الأرضي أبداً." },
+        { text: "عشان نوصل السماعة عليه", wrongWhy: "الأرضي مرجع لإشارات الشريحة والمايك والمضخم، أما السماعة تحديداً فما تتوصل بـ `GND`." },
+        { text: "يكفي نوصل أرضي المايك فقط", wrongWhy: "المرجع لازم يكون مشتركاً للكل، فأي قطعة بدون `GND` (مثل المضخم) إشاراتها ما تنفهم." },
+        { text: "عشان تقيس القطع إشاراتها من نفس المرجع", correct: true }
+      ]
+    },
+    {
+      q: "قبل ما توصل كيبل `USB-C`، وش أهم فحص؟",
+      rightWhy: "أي قفلة بين التغذية والأرضي ممكن تتلف القطع أول ما توصل الكهرباء.",
+      options: [
+        { text: "ما فيه قفلة بين `5V` أو `3.3V` وبين `GND`", correct: true },
+        { text: "إن السيرفر شغال على الكمبيوتر", wrongWhy: "فحص القفلة يحمي القطع نفسها، أما السيرفر فمهم للتجربة لاحقاً وتشغيله ما يحمي شي." },
+        { text: "إن السماعة موصولة بـ `GND`", wrongWhy: "العكس هو الصح: السماعة تبقى معزولة عن `GND`، والأهم هو خلو خطوط التغذية من القفلة." },
+        { text: "إن ألوان الأسلاك مرتبة", wrongWhy: "تتبّع القفلة يضمن السلامة، أما الألوان فتساعد على الترتيب فقط ولا تضمن صحة التوصيل." }
+      ]
+    },
+    {
+      q: "وش فايدة المكثف الاختياري `470µF` بين `5V` و`GND`؟",
+      rightWhy: "يعوّض هبوط الجهد عند الصوت العالي فلا تعيد الشريحة تشغيل نفسها.",
+      options: [
+        { text: "يحوّل `5V` إلى `3.3V`", wrongWhy: "المكثف يخزن شحنة لتثبيت الجهد، أما تحويل `5V` إلى `3.3V` فدور منظم الجهد." },
+        { text: "يمنع هبوط الجهد وإعادة التشغيل عند رفع الصوت", correct: true },
+        { text: "يصفّي صوت المايك من الضجيج", wrongWhy: "دوره تثبيت تغذية `5V` بجانب المضخم، أما المايك فعلى `3.3V` والمكثف ما هو موصول عليه." },
+        { text: "يحمي من توصيل الأسلاك بالعكس", wrongWhy: "دوره تثبيت الجهد فقط، وهو نفسه له قطبية ويتلف لو انعكس." }
+      ]
+    }
+  ]
+};
+</script>
+
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header class="top"><div>
+  <span class="brand">ROBOTISM<i>.</i></span>
+  <button type="button" class="small" id="mute" aria-pressed="false"></button>
+  <a class="link small" id="skipAll">تخطي الاختبار</a>
+</div></header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  "use strict";
+  const C = QUIZ_CONFIG, app = document.getElementById("app");
+  const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+  let queue = [], pos = 0, results = C.questions.map(() => null);
+
+  /* ---------- الصوت (Web Audio، بدون ملفات) ---------- */
+  let ctx = null, muted = false;
+  try { muted = localStorage.getItem("robotism-quiz-muted") === "1"; } catch (e) {}
+  const SOUNDS = {
+    click: [[420, 0, .06]],
+    right: [[523, 0, .12], [659, .1, .12], [784, .2, .2]],
+    wrong: [[262, 0, .16], [208, .14, .26]],
+    skip:  [[370, 0, .07], [300, .07, .09]],
+    end:   [[392, 0, .12], [523, .12, .12], [659, .24, .12], [784, .36, .34]]
+  };
+  function play(name) {
+    if (muted) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    SOUNDS[name].forEach(([freq, delay, len]) => {
+      const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + len + 0.02);
+    });
+  }
+  const muteBtn = document.getElementById("mute");
+  function paintMute() {
+    muteBtn.textContent = muted ? "الصوت: مكتوم" : "الصوت: شغال";
+    muteBtn.setAttribute("aria-pressed", String(muted));
+  }
+  muteBtn.onclick = () => {
+    muted = !muted;
+    try { localStorage.setItem("robotism-quiz-muted", muted ? "1" : "0"); } catch (e) {}
+    paintMute();
+    play("click");
+  };
+
+  /* ---------- أدوات البناء ---------- */
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) rich(e, text);
+    return e;
+  }
+  function rich(node, text) {
+    String(text).split("`").forEach((part, i) => {
+      if (i % 2) {
+        const b = document.createElement("bdi"), c = document.createElement("code");
+        b.dir = "ltr"; c.textContent = part; b.appendChild(c); node.appendChild(b);
+      } else if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+  function button(cls, text, fn) {
+    const b = el("button", cls, text);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  }
+  function link(cls, text, href) {
+    const a = el("a", cls, text);
+    a.href = href;
+    return a;
+  }
+  function screen(...nodes) {
+    app.replaceChildren(...nodes);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- الشاشات ---------- */
+  function start() {
+    const row = el("div", "row");
+    row.append(
+      button("primary", "ابدأ الاختبار", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "تخطي الاختبار", C.skipUrl)
+    );
+    screen(
+      el("div", "kicker", "القسم " + C.sectionNumber),
+      el("h1", "", C.sectionTitle),
+      el("div", "redline"),
+      el("p", "muted", C.intro),
+      el("p", "muted", C.questions.length + " أسئلة، بدون مؤقت. خذ راحتك."),
+      row
+    );
+  }
+  function run(list) {
+    queue = list;
+    pos = 0;
+    list.forEach(i => { results[i] = null; });
+    question();
+  }
+  function question() {
+    const qi = queue[pos], q = C.questions[qi];
+    const bar = el("div", "progress"), fill = el("span");
+    fill.style.width = (pos / queue.length * 100) + "%";
+    bar.appendChild(fill);
+    const options = el("div", "options"), after = el("div");
+    q.options.forEach((o, n) => {
+      const b = button("option", undefined, () => answer(n));
+      b.append(el("b", "", LETTERS[n]), el("span", "", o.text));
+      options.appendChild(b);
+    });
+    const skip = button("", "تخطي هذا السؤال", () => answer(-1));
+    const row = el("div", "row");
+    row.appendChild(skip);
+    after.appendChild(row);
+    screen(bar, el("div", "kicker", "السؤال " + (pos + 1) + " من " + queue.length), el("h2", "", q.q), options, after);
+
+    function answer(n) {
+      if (results[qi]) return;
+      const right = q.options.findIndex(o => o.correct);
+      const status = n < 0 ? "skipped" : n === right ? "correct" : "wrong";
+      results[qi] = status;
+      play(status === "correct" ? "right" : status === "wrong" ? "wrong" : "skip");
+      [...options.children].forEach((b, k) => {
+        b.disabled = true;
+        if (k === right) b.classList.add("correct");
+        else if (k === n) b.classList.add("wrong");
+      });
+      fill.style.width = ((pos + 1) / queue.length * 100) + "%";
+      const box = el("div", "feedback" + (status === "wrong" ? " bad" : status === "skipped" ? " skip" : ""));
+      box.appendChild(el("strong", "", status === "correct" ? "إجابة صحيحة" : status === "wrong" ? "مو هذي" : "تخطيت السؤال"));
+      if (status !== "correct") box.appendChild(el("p", "", "الإجابة الصحيحة: " + q.options[right].text));
+      box.appendChild(el("p", "", status === "wrong" ? q.options[n].wrongWhy : q.rightWhy));
+      const next = button("primary", pos + 1 < queue.length ? "السؤال التالي" : "عرض النتيجة", () => {
+        pos++;
+        if (pos < queue.length) { play("click"); question(); } else finish();
+      });
+      const r = el("div", "row");
+      r.appendChild(next);
+      after.replaceChildren(box, r);
+      next.focus({ preventScroll: true });
+      r.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function finish() {
+    play("end");
+    const count = s => results.filter(r => r === s).length;
+    const score = el("div", "score");
+    [["correct", "صحيحة"], ["wrong", "خاطئة"], ["skipped", "متخطّاة"]].forEach(([k, label]) => {
+      const d = el("div");
+      d.append(el("b", "", count(k)), el("span", "muted", label));
+      score.appendChild(d);
+    });
+    const names = { correct: "صحيحة", wrong: "خاطئة", skipped: "متخطّاة" };
+    const list = el("ul", "summary");
+    C.questions.forEach((q, i) => {
+      if (!results[i]) return;
+      const li = el("li"), body = el("div");
+      body.append(el("div", "", q.q), el("small", "", "الصحيح: " + q.options.find(o => o.correct).text));
+      li.append(el("span", "tag " + results[i] + "-t", names[results[i]]), body);
+      list.appendChild(li);
+    });
+    const missed = C.questions.map((_, i) => i).filter(i => results[i] !== "correct");
+    const row = el("div", "row");
+    if (missed.length) row.appendChild(button("primary", "إعادة الخاطئة / المتخطّاة فقط (" + missed.length + ")", () => { play("click"); run(missed); }));
+    row.append(
+      button("", "إعادة الاختبار كاملاً", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "العودة إلى الشرائح", C.guideUrl)
+    );
+    screen(
+      el("div", "kicker", "النتيجة — القسم " + C.sectionNumber),
+      el("h1", "", count("correct") + " من " + C.questions.length),
+      score, row, list
+    );
+  }
+
+  /* مفاتيح 1–4 للاختيار */
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const b = app.querySelectorAll(".option")[Number(e.key) - 1];
+    if (b && !b.disabled) b.click();
+  });
+
+  const wm = document.getElementById("wm");
+  for (let r = 0; r < 12; r++) wm.appendChild(el("div", "", Array(14).fill("ROBOTISM").join("      ")));
+  document.getElementById("skipAll").href = C.skipUrl;
+  document.title = "مراجعة سريعة: القسم " + C.sectionNumber + " — Robotism";
+  paintMute();
+  start();
+})();
+</script>
+</body>
+</html>

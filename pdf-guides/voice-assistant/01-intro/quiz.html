@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة سريعة: المقدمة — Robotism</title>
+<!-- الخط اختياري: بدون إنترنت يستخدم خط الجهاز ويشتغل الكويز كاملاً -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0D0F13; --panel:#14171D; --line:#262B34; --text:#F4F6F9; --muted:#9BA3B0; --red:#E51D26; --ok:#35C07A; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; line-height:1.7; min-height:100vh; }
+.wm { position:fixed; inset:-30%; z-index:0; transform:rotate(-28deg); direction:ltr; pointer-events:none; user-select:none; display:flex; flex-direction:column; justify-content:space-around; }
+.wm div { white-space:nowrap; font-size:28px; font-weight:600; letter-spacing:.32em; color:rgba(255,255,255,.03); }
+.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+.top > div { max-width:760px; margin:auto; padding:12px 18px; display:flex; align-items:center; gap:10px; }
+.brand { font-weight:700; letter-spacing:.14em; direction:ltr; margin-inline-end:auto; }
+.brand i { color:var(--red); font-style:normal; }
+main { position:relative; z-index:1; max-width:760px; margin:auto; padding:32px 18px 64px; }
+button, .link { font:inherit; cursor:pointer; color:var(--text); background:none; border:1px solid var(--line); border-radius:8px; padding:8px 16px; text-decoration:none; display:inline-block; }
+button:hover, .link:hover { border-color:var(--muted); }
+button:focus-visible, .link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.small { font-size:14px; padding:4px 12px; }
+.primary { background:var(--red); border-color:var(--red); font-weight:700; padding:11px 28px; }
+.kicker { color:var(--red); font-weight:600; font-size:15px; }
+h1 { font-size:clamp(30px,6vw,46px); line-height:1.35; }
+h2 { font-size:clamp(20px,4.2vw,27px); line-height:1.6; margin-top:10px; }
+.redline { width:64px; height:3px; background:var(--red); margin:18px 0; }
+.muted { color:var(--muted); }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.progress { height:3px; background:var(--line); margin-bottom:24px; }
+.progress span { display:block; height:100%; background:var(--red); }
+.options { margin-top:20px; display:grid; gap:10px; }
+.option { display:flex; align-items:center; gap:14px; width:100%; text-align:right; background:var(--panel); padding:13px 16px; }
+.option b { color:var(--muted); min-width:20px; }
+.option:disabled { cursor:default; color:var(--muted); }
+.option.correct { border-color:var(--ok); color:var(--text); }
+.option.correct b { color:var(--ok); }
+.option.wrong { border-color:var(--red); color:var(--text); }
+.option.wrong b { color:var(--red); }
+.feedback { margin-top:20px; background:var(--panel); border-radius:10px; border-right:3px solid var(--ok); padding:16px 18px; }
+.feedback.bad { border-color:var(--red); }
+.feedback.skip { border-color:var(--muted); }
+.feedback strong { display:block; font-size:18px; }
+code { font-family:"JetBrains Mono", Consolas, monospace; font-size:.9em; }
+bdi { unicode-bidi:isolate; }
+.score { display:grid; grid-template-columns:repeat(3,1fr); margin-top:22px; border-block:1px solid var(--line); }
+.score div { text-align:center; padding:16px 4px; }
+.score b { display:block; font-size:40px; line-height:1.2; }
+.summary { list-style:none; margin-top:24px; }
+.summary li { border-bottom:1px solid var(--line); padding:12px 0; display:grid; grid-template-columns:84px 1fr; gap:10px; }
+.summary .tag { font-weight:700; font-size:14px; }
+.summary .correct-t { color:var(--ok); } .summary .wrong-t { color:var(--red); } .summary .skipped-t { color:var(--muted); }
+.summary small { display:block; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<script>
+/* =====================================================================
+   QUIZ_CONFIG — لنسخ الكويز لقسم آخر غيّر هذا الكائن فقط.
+   - كل سؤال فيه خيار واحد correct:true، وكل خيار خاطئ له wrongWhy خاص به.
+   - ما بين العلامتين ` ` يظهر ككود من اليسار لليمين.
+   ===================================================================== */
+const QUIZ_CONFIG = {
+  sectionNumber: "01",
+  sectionTitle: "المقدمة",
+  intro: "مراجعة خفيفة لفكرة المشروع وقطعه وملفاته.",
+  guideUrl: "./index.html",   // العودة للدليل
+  skipUrl: "./index.html",    // تخطي الاختبار
+  questions: [
+    {
+      q: "وش هدف مشروع المساعد الصوتي؟",
+      rightWhy: "جهاز على مكتبك تكلمه ويرد بصوت من سماعته.",
+      options: [
+        { text: "تطبيق جوال يكتب لك رسائل", wrongWhy: "المشروع جهاز ملموس بمايك وسماعة، وليس تطبيق جوال يكتب رسائل." },
+        { text: "جهاز صغير تكلمه ويرد عليك بصوت", correct: true },
+        { text: "سماعة بلوتوث لتشغيل الأغاني", wrongWhy: "الجهاز يفهم كلامك ويرد بإجابة، أما سماعة الأغاني فتشغّل الصوت فقط." },
+        { text: "روبوت يتحرك في الغرفة", wrongWhy: "المشروع مساعد صوتي ثابت على المكتب، وما فيه محركات ولا حركة." }
+      ]
+    },
+    {
+      q: "وش وظيفة قطعة `INMP441`؟",
+      rightWhy: "`INMP441` مايك رقمي يلتقط صوتك.",
+      options: [
+        { text: "مايكروفون يلتقط صوتك", correct: true },
+        { text: "مضخم للسماعة", wrongWhy: "التضخيم وظيفة `MAX98357A`، أما `INMP441` فيلتقط الصوت." },
+        { text: "المتحكم والواي فاي", wrongWhy: "المتحكم هو `ESP32-S3`، أما `INMP441` فمايك فقط." },
+        { text: "سماعة إخراج الرد", wrongWhy: "الرد يطلع من السماعة، أما `INMP441` فاتجاهه العكسي: يستقبل صوتك." }
+      ]
+    },
+    {
+      q: "في الجهاز النهائي، من وين يطلع صوت الرد؟",
+      rightWhy: "الرد يرجع إلى `ESP32-S3` ثم `MAX98357A` ثم سماعة المشروع.",
+      options: [
+        { text: "من سماعة الكمبيوتر", wrongWhy: "الكمبيوتر يجهّز الصوت فقط ويرسله، أما تشغيله فعلى سماعة المشروع." },
+        { text: "من المايك `INMP441`", wrongWhy: "المايك يستقبل الصوت ولا يخرجه؛ الإخراج من سماعة المشروع." },
+        { text: "من سماعة المشروع نفسه", correct: true },
+        { text: "من جوالك", wrongWhy: "الجوال ليس ضمن المسار؛ الصوت يرجع بالواي فاي إلى سماعة المشروع." }
+      ]
+    },
+    {
+      q: "وش نحفظ داخل ملف `.env`؟",
+      rightWhy: "المفتاح السري وحده، منفصلاً عن الكود.",
+      options: [
+        { text: "كود السيرفر", wrongWhy: "كود السيرفر مكانه `server.py`، أما `.env` فللمفتاح السري." },
+        { text: "تسجيلات صوتك", wrongWhy: "`.env` ملف نصي للإعدادات السرية وما يخزّن صوتاً؛ مكانه للمفتاح." },
+        { text: "قائمة القطع وأسعارها", wrongWhy: "قائمة القطع مرجع في الشرائح، أما `.env` فيقرأه الكود ليأخذ المفتاح." },
+        { text: "مفتاح `GEMINI_API_KEY`", correct: true }
+      ]
+    },
+    {
+      q: "ملف `test_laptop.py`، وش دوره؟",
+      rightWhy: "اختبار مؤقت للكود والمفتاح قبل تركيب القطع.",
+      options: [
+        { text: "يشغّل الجهاز النهائي", wrongWhy: "التشغيل النهائي عبر `server.py`، أما هذا الملف فللتجربة المؤقتة على اللابتوب." },
+        { text: "اختبار مؤقت على اللابتوب", correct: true },
+        { text: "يرفع الكود على `ESP32-S3`", wrongWhy: "رفع كود الشريحة يتم من `Arduino IDE`، أما هذا ملف بايثون يختبر العقل." },
+        { text: "يخزّن المفتاح", wrongWhy: "المفتاح في `.env`، أما `test_laptop.py` فيستخدمه للتجربة فقط." }
+      ]
+    },
+    {
+      q: "متى تحتاج عدّة التلحيم بشكل أساسي؟",
+      rightWhy: "لتثبيت الدائرة على لوحة `Dot PCB` بعد تجربتها.",
+      options: [
+        { text: "قبل ما تكتب أي سطر بايثون", wrongWhy: "البرمجة تبدأ بدون تلحيم؛ العدّة تلزم عند التثبيت على `Dot PCB`." },
+        { text: "لتثبيت برنامج `VS Code`", wrongWhy: "البرامج ما تحتاج أدوات؛ العدّة للقطع الإلكترونية عند تثبيتها." },
+        { text: "عند نقل الدائرة إلى `Dot PCB`", correct: true },
+        { text: "للتوصيل المؤقت على البريد بورد", wrongWhy: "البريد بورد توصيله بدون لحام؛ اللحام للتثبيت على `Dot PCB`. (وقد تحتاجه فقط لو وصلت البنات غير ملحومة)." }
+      ]
+    },
+    {
+      q: "ما عندك إسفنجة لحام. أي بديل مؤقت ينفع؟",
+      rightWhy: "السليلوز الطبيعي المبلّل والمعصور يتحمل أكثر من البلاستيكي.",
+      options: [
+        { text: "إسفنجة سليلوز طبيعية مبلّلة ومعصورة", correct: true },
+        { text: "إسفنجة بلاستيكية جافة", wrongWhy: "السليلوز الطبيعي المبلّل هو الآمن، أما البلاستيكي فيذوب على المكواة ويخرّب رأسها." },
+        { text: "طبقة الجلي الخشنة", wrongWhy: "الطبقة الخشنة صناعية وتذوب وتخدش؛ استخدم السليلوز الطبيعي بدونها." },
+        { text: "قطعة قماش بوليستر", wrongWhy: "البوليستر ألياف صناعية تذوب على الرأس، أما السليلوز الطبيعي فيتحمّل." }
+      ]
+    }
+  ]
+};
+</script>
+
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header class="top"><div>
+  <span class="brand">ROBOTISM<i>.</i></span>
+  <button type="button" class="small" id="mute" aria-pressed="false"></button>
+  <a class="link small" id="skipAll">تخطي الاختبار</a>
+</div></header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  "use strict";
+  const C = QUIZ_CONFIG, app = document.getElementById("app");
+  const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+  let queue = [], pos = 0, results = C.questions.map(() => null);
+
+  /* ---------- الصوت (Web Audio، بدون ملفات) ---------- */
+  let ctx = null, muted = false;
+  try { muted = localStorage.getItem("robotism-quiz-muted") === "1"; } catch (e) {}
+  const SOUNDS = {
+    click: [[420, 0, .06]],
+    right: [[523, 0, .12], [659, .1, .12], [784, .2, .2]],
+    wrong: [[262, 0, .16], [208, .14, .26]],
+    skip:  [[370, 0, .07], [300, .07, .09]],
+    end:   [[392, 0, .12], [523, .12, .12], [659, .24, .12], [784, .36, .34]]
+  };
+  function play(name) {
+    if (muted) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    SOUNDS[name].forEach(([freq, delay, len]) => {
+      const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + len + 0.02);
+    });
+  }
+  const muteBtn = document.getElementById("mute");
+  function paintMute() {
+    muteBtn.textContent = muted ? "الصوت: مكتوم" : "الصوت: شغال";
+    muteBtn.setAttribute("aria-pressed", String(muted));
+  }
+  muteBtn.onclick = () => {
+    muted = !muted;
+    try { localStorage.setItem("robotism-quiz-muted", muted ? "1" : "0"); } catch (e) {}
+    paintMute();
+    play("click");
+  };
+
+  /* ---------- أدوات البناء ---------- */
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) rich(e, text);
+    return e;
+  }
+  function rich(node, text) {
+    String(text).split("`").forEach((part, i) => {
+      if (i % 2) {
+        const b = document.createElement("bdi"), c = document.createElement("code");
+        b.dir = "ltr"; c.textContent = part; b.appendChild(c); node.appendChild(b);
+      } else if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+  function button(cls, text, fn) {
+    const b = el("button", cls, text);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  }
+  function link(cls, text, href) {
+    const a = el("a", cls, text);
+    a.href = href;
+    return a;
+  }
+  function screen(...nodes) {
+    app.replaceChildren(...nodes);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- الشاشات ---------- */
+  function start() {
+    const row = el("div", "row");
+    row.append(
+      button("primary", "ابدأ الاختبار", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "تخطي الاختبار", C.skipUrl)
+    );
+    screen(
+      el("div", "kicker", "القسم " + C.sectionNumber),
+      el("h1", "", C.sectionTitle),
+      el("div", "redline"),
+      el("p", "muted", C.intro),
+      el("p", "muted", C.questions.length + " أسئلة، بدون مؤقت. خذ راحتك."),
+      row
+    );
+  }
+  function run(list) {
+    queue = list;
+    pos = 0;
+    list.forEach(i => { results[i] = null; });
+    question();
+  }
+  function question() {
+    const qi = queue[pos], q = C.questions[qi];
+    const bar = el("div", "progress"), fill = el("span");
+    fill.style.width = (pos / queue.length * 100) + "%";
+    bar.appendChild(fill);
+    const options = el("div", "options"), after = el("div");
+    q.options.forEach((o, n) => {
+      const b = button("option", undefined, () => answer(n));
+      b.append(el("b", "", LETTERS[n]), el("span", "", o.text));
+      options.appendChild(b);
+    });
+    const skip = button("", "تخطي هذا السؤال", () => answer(-1));
+    const row = el("div", "row");
+    row.appendChild(skip);
+    after.appendChild(row);
+    screen(bar, el("div", "kicker", "السؤال " + (pos + 1) + " من " + queue.length), el("h2", "", q.q), options, after);
+
+    function answer(n) {
+      if (results[qi]) return;
+      const right = q.options.findIndex(o => o.correct);
+      const status = n < 0 ? "skipped" : n === right ? "correct" : "wrong";
+      results[qi] = status;
+      play(status === "correct" ? "right" : status === "wrong" ? "wrong" : "skip");
+      [...options.children].forEach((b, k) => {
+        b.disabled = true;
+        if (k === right) b.classList.add("correct");
+        else if (k === n) b.classList.add("wrong");
+      });
+      fill.style.width = ((pos + 1) / queue.length * 100) + "%";
+      const box = el("div", "feedback" + (status === "wrong" ? " bad" : status === "skipped" ? " skip" : ""));
+      box.appendChild(el("strong", "", status === "correct" ? "إجابة صحيحة" : status === "wrong" ? "مو هذي" : "تخطيت السؤال"));
+      if (status !== "correct") box.appendChild(el("p", "", "الإجابة الصحيحة: " + q.options[right].text));
+      box.appendChild(el("p", "", status === "wrong" ? q.options[n].wrongWhy : q.rightWhy));
+      const next = button("primary", pos + 1 < queue.length ? "السؤال التالي" : "عرض النتيجة", () => {
+        pos++;
+        if (pos < queue.length) { play("click"); question(); } else finish();
+      });
+      const r = el("div", "row");
+      r.appendChild(next);
+      after.replaceChildren(box, r);
+      next.focus({ preventScroll: true });
+      r.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function finish() {
+    play("end");
+    const count = s => results.filter(r => r === s).length;
+    const score = el("div", "score");
+    [["correct", "صحيحة"], ["wrong", "خاطئة"], ["skipped", "متخطّاة"]].forEach(([k, label]) => {
+      const d = el("div");
+      d.append(el("b", "", count(k)), el("span", "muted", label));
+      score.appendChild(d);
+    });
+    const names = { correct: "صحيحة", wrong: "خاطئة", skipped: "متخطّاة" };
+    const list = el("ul", "summary");
+    C.questions.forEach((q, i) => {
+      if (!results[i]) return;
+      const li = el("li"), body = el("div");
+      body.append(el("div", "", q.q), el("small", "", "الصحيح: " + q.options.find(o => o.correct).text));
+      li.append(el("span", "tag " + results[i] + "-t", names[results[i]]), body);
+      list.appendChild(li);
+    });
+    const missed = C.questions.map((_, i) => i).filter(i => results[i] !== "correct");
+    const row = el("div", "row");
+    if (missed.length) row.appendChild(button("primary", "إعادة الخاطئة / المتخطّاة فقط (" + missed.length + ")", () => { play("click"); run(missed); }));
+    row.append(
+      button("", "إعادة الاختبار كاملاً", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "العودة إلى الشرائح", C.guideUrl)
+    );
+    screen(
+      el("div", "kicker", "النتيجة — القسم " + C.sectionNumber),
+      el("h1", "", count("correct") + " من " + C.questions.length),
+      score, row, list
+    );
+  }
+
+  /* مفاتيح 1–4 للاختيار */
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const b = app.querySelectorAll(".option")[Number(e.key) - 1];
+    if (b && !b.disabled) b.click();
+  });
+
+  const wm = document.getElementById("wm");
+  for (let r = 0; r < 12; r++) wm.appendChild(el("div", "", Array(14).fill("ROBOTISM").join("      ")));
+  document.getElementById("skipAll").href = C.skipUrl;
+  document.title = "مراجعة سريعة: القسم " + C.sectionNumber + " — Robotism";
+  paintMute();
+  start();
+})();
+</script>
+</body>
+</html>

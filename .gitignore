@@ -1,0 +1,22 @@
+# لا تُرفع ولا تُنشر
+3d-parts-ref/
+SMART_ASSISTANT/
+supabase-schema.sql
+publish.ps1
+
+# أدوات تصوير تيك توك (ليست جزءاً من الموقع)
+tiktok/
+
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+.next/
+
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/

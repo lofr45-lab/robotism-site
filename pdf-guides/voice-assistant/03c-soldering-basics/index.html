@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أساسيات التلحيم — Robotism</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+.cover { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.cover h1 { font-size:66px; }
+.cover-art { position:absolute; left:0; top:110px; width:430px; height:360px; }
+.why { display:grid; grid-template-columns:400px 1fr; gap:56px; height:100%; }
+.why figure { height:560px; }
+.why ul { list-style:none; margin-top:20px; }
+.why li { border-top:1px solid var(--line); padding:14px 0; }
+.step { display:grid; grid-template-columns:420px 1fr; gap:48px; height:100%; }
+.step.flip { grid-template-columns:1fr 420px; }
+.step.flip .txt { order:2; }
+.step .txt { display:flex; flex-direction:column; justify-content:center; }
+.step .big { font:700 150px/1 var(--tech); color:var(--faint); direction:ltr; text-align:right; }
+.step .txt p { margin-top:10px; }
+.step .tip { margin-top:24px; border-right:3px solid var(--red); padding-right:16px; color:var(--muted); }
+.step figure { height:100%; }
+.cmp { display:grid; grid-template-columns:repeat(5,1fr); margin-top:20px; }
+.cmp article { padding:0 14px; border-right:1px solid var(--line); text-align:center; }
+.cmp article:first-child { border-right:0; }
+.cmp figure { height:240px; }
+.cmp h3 { margin-top:6px; }
+.cmp .e { font:600 15px var(--tech); color:var(--muted); direction:ltr; }
+.cmp p { font-size:19px; line-height:1.55; margin-top:8px; }
+.cmp .fix { border-top:1px solid var(--line); margin-top:10px; padding-top:8px; color:var(--muted); }
+.mark { display:inline-block; width:34px; height:34px; margin-top:4px; }
+.safety { display:grid; grid-template-columns:1fr 1fr; column-gap:72px; margin-top:28px; }
+.safety div { display:grid; grid-template-columns:76px 1fr; gap:18px; border-top:1px solid var(--line); padding:18px 0; min-height:142px; }
+.safety svg { width:68px; height:68px; }
+.end { display:flex; flex-direction:column; justify-content:center; height:100%; }
+/* إسعافات الحرق */
+.aid { display:grid; grid-template-columns:1.15fr 1fr; column-gap:64px; margin-top:16px; }
+.aid h3 { font-size:21px; padding-bottom:8px; border-bottom:2px solid var(--text); }
+.aid h3.no { color:var(--red); border-color:var(--red); }
+.aid ul, .aid ol { list-style-position:inside; }
+.aid li { border-bottom:1px solid var(--line); padding:10px 0; font-size:19px; line-height:1.6; }
+.doctor { margin-top:14px; border-right:3px solid var(--red); padding-right:16px; font-size:18px; line-height:1.6; }
+.back-link { display:inline-block; margin-top:14px; border:1px solid var(--text); border-radius:8px; padding:6px 18px; font-size:16px; font-weight:600; color:var(--text); text-decoration:none; position:relative; z-index:2; }
+/* الفوتر: الشعار والعنوان يميناً، رقم الصفحة يساراً، والوسط محجوز لشريط التنقل */
+.foot { justify-content:flex-start; gap:18px; }
+.foot .pageno { margin-right:auto; }
+.bar { white-space:nowrap; padding:4px; bottom:max(4px, calc((100vh - min(56.25vw, 100vh)) / 2 + min(56.25vw, 100vh) * .0514 - 19px)); }
+@media (max-width:1100px), (max-height:600px) { .foot > span:not(.logo):not(.pageno) { display:none; } }
+@media (max-width:700px) { .bar { bottom:8px; } }
+</style>
+</head>
+<body>
+<main class="deck" data-guide="المساعد الصوتي — أساسيات التلحيم" data-assets="../../../assets/">
+<section class="slide dark">
+<div class="body"><div class="cover"><div class="kicker">دليل إضافي — تحت قسم 03 تصميم الدائرة الكهربائية</div><h1>أساسيات التلحيم</h1><div class="redline"></div><p class="muted">خمس خطوات وخمسة أشكال تعرفها، قبل التركيب على البريد بورد.</p></div>
+<div class="cover-art"><figure><svg viewBox="140 60 420 400" role="img" aria-label="رأس كاوية فوق مفصل لحام"><rect class="sk fill-board" x="60" y="340" width="241" height="34"/><rect class="sk fill-board" x="319" y="340" width="241" height="34"/><rect class="sk fill-metal thin" x="262" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="319" y="333" width="39" height="7"/><path class="sk fill-metal" d="M303 440V185l4-5h6l4 5V440z"/><path class="sk fill-metal" d="M263 333C290 328 301 311 303 271L317 271C319 311 330 328 357 333z"/><path class="sk fill-bg" d="M320 300L372 228L404 251z"/><path class="sk fill-metal" d="M372 228L438 136L470 159L404 251z"/><path class="sk fill-board" d="M432 128L488 50L538 86L482 164z"/></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="why"><div><div class="kicker">لماذا نحتاجه الآن؟</div><h2>قد تصلك القطع<br>ببنات غير ملحومة</h2>
+<ul><li><code>INMP441</code> المايكروفون الرقمي.</li><li><code>MAX98357A</code> مضخم الصوت.</li><li>تركيب البنات في الثقوب دون لحام يعطي توصيلاً متقطعاً وأعطالاً يصعب تتبعها.</li></ul>
+<p class="muted">إن وصلتك ملحومة، راجع صفحة المقارنة وافحصها.</p></div><figure><svg viewBox="0 0 400 500" role="img" aria-label="وحدة إلكترونية فوق بنات غير ملحومة"><rect class="sk fill-board" x="30" y="330" width="71" height="34"/><rect class="sk fill-board" x="119" y="330" width="72" height="34"/><rect class="sk fill-board" x="209" y="330" width="72" height="34"/><rect class="sk fill-board" x="299" y="330" width="71" height="34"/><rect class="sk fill-metal thin" x="62" y="323" width="39" height="7"/><rect class="sk fill-metal thin" x="119" y="323" width="39" height="7"/><rect class="sk fill-metal thin" x="152" y="323" width="39" height="7"/><rect class="sk fill-metal thin" x="209" y="323" width="39" height="7"/><rect class="sk fill-metal thin" x="242" y="323" width="39" height="7"/><rect class="sk fill-metal thin" x="299" y="323" width="39" height="7"/><path class="sk fill-metal" d="M103 420V267l4-5h6l4 5V420z"/><path class="sk fill-metal" d="M193 420V267l4-5h6l4 5V420z"/><path class="sk fill-metal" d="M283 420V267l4-5h6l4 5V420z"/><path class="sk fill-bg" d="M70 130h260v46H70z"/><circle class="sk" cx="200" cy="153" r="14"/><circle class="sk fill-metal thin" cx="110" cy="164" r="7"/><circle class="sk fill-metal thin" cx="290" cy="164" r="7"/><path class="sk red" d="M200 195L200 250M206.1 237.4L200 250L193.9 237.4"/><text class="svg-t" x="200" y="110" text-anchor="middle">الوحدة (المايك أو المضخم)</text><text class="svg-t" x="200" y="465" text-anchor="middle">البنات منفصلة: لا توصيل مضموناً بعد</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="step"><div class="txt"><div class="big">1</div><div class="kicker">الخطوة 1 من 5</div><h2>ثبّت البن ونظّف</h2><p>أدخل البن بشكل مستقيم، وتأكد أن اللوحة خالية من الأوساخ، ثم ضع لمسة فلكس خفيفة.</p><p class="tip">البن المائل يبقى مائلاً بعد اللحام.</p></div><figure><svg viewBox="0 0 620 500" role="img" aria-label="تثبيت البن مع لمسة فلكس"><rect class="sk fill-board" x="60" y="340" width="241" height="34"/><rect class="sk fill-board" x="319" y="340" width="241" height="34"/><rect class="sk fill-metal thin" x="262" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="319" y="333" width="39" height="7"/><path class="sk fill-metal" d="M303 440V185l4-5h6l4 5V440z"/><path class="sk thin fill-bg" d="M274 331q6-16 20-8q6-10 14 0v8z"/><path class="sk red thin" d="M332 331v-24h24"/><path class="sk thin dash" d="M310 120v55"/><text class="svg-t" x="310" y="105" text-anchor="middle">البن عمودي تماماً</text><path class="sk thin" d="M170 260L280 318M271.7 306.7L280 318L266.0 317.5"/><text class="svg-t" x="150" y="248" text-anchor="middle">لمسة فلكس</text><text class="svg-t" x="470" y="420" text-anchor="middle">لوحة نظيفة</text><text class="svg-t" x="510" y="305" text-anchor="middle">حلقة النحاس</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="step flip"><div class="txt"><div class="big">2</div><div class="kicker">الخطوة 2 من 5</div><h2>سخّن الـ Pad والبن معاً</h2><p>ضع رأس الكاوية بحيث يلامس حلقة النحاس والبن في الوقت نفسه لثانية أو اثنتين.</p><p class="tip">لا تسخّن القصدير وحده.</p></div><figure><svg viewBox="0 0 620 500" role="img" aria-label="رأس الكاوية يلامس البن والحلقة"><rect class="sk fill-board" x="60" y="340" width="241" height="34"/><rect class="sk fill-board" x="319" y="340" width="241" height="34"/><rect class="sk fill-metal thin" x="262" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="319" y="333" width="39" height="7"/><path class="sk fill-metal" d="M303 440V185l4-5h6l4 5V440z"/><path class="sk fill-bg" d="M320 328L372 256L404 279z"/><path class="sk fill-metal" d="M372 256L438 164L470 187L404 279z"/><path class="sk fill-board" d="M432 156L488 78L538 114L482 192z"/><path class="sk red thin" d="M280 320q-10-10 0-20t0-20"/><path class="sk red thin" d="M262 314q-10-10 0-20t0-20"/><path class="sk red thin" d="M244 320q-10-10 0-20t0-20"/><text class="svg-t" x="150" y="250" text-anchor="middle">الحرارة على الاثنين</text><text class="svg-t" x="390" y="95" text-anchor="middle">رأس الكاوية</text><text class="svg-t" x="470" y="420" text-anchor="middle">يلمس البن والـ Pad معاً</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="step"><div class="txt"><div class="big">3</div><div class="kicker">الخطوة 3 من 5</div><h2>غذِّ القصدير</h2><p>قرّب سلك القصدير من الجهة المقابلة للكاوية، ودعه يذوب على المعدن الساخن لينساب حول البن.</p><p class="tip">كمية صغيرة تكفي.</p></div><figure><svg viewBox="0 0 620 500" role="img" aria-label="سلك القصدير من الجهة المقابلة للكاوية"><rect class="sk fill-board" x="60" y="340" width="241" height="34"/><rect class="sk fill-board" x="319" y="340" width="241" height="34"/><rect class="sk fill-metal thin" x="262" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="319" y="333" width="39" height="7"/><path class="sk fill-metal" d="M303 440V185l4-5h6l4 5V440z"/><path class="sk fill-metal" d="M263 333C290 328 301 311 303 291L317 291C319 311 330 328 357 333z"/><path class="sk fill-bg" d="M324 326L376 254L408 277z"/><path class="sk fill-metal" d="M376 254L442 162L474 185L408 277z"/><path class="sk fill-board" d="M436 154L492 76L542 112L486 190z"/><path class="sk" style="stroke-width:11" d="M100 190Q200 214 290 310"/><path class="sk" style="stroke:var(--metal);stroke-width:6" d="M100 190Q200 214 290 310"/><path class="sk red" d="M120 165L190 192M180.4 181.8L190 192L176.0 193.1"/><text class="svg-t" x="150" y="140" text-anchor="middle">غذِّ القصدير من هنا</text><text class="svg-t" x="360" y="95" text-anchor="middle">الكاوية من الجهة المقابلة</text><text class="svg-t" x="470" y="420" text-anchor="middle">القصدير ينساب على الحرارة</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="step flip"><div class="txt"><div class="big">4</div><div class="kicker">الخطوة 4 من 5</div><h2>السلك أولاً ثم الكاوية</h2><p>اسحب سلك القصدير، ثم ارفع الكاوية، واترك المفصل يبرد دون أي حركة.</p><p class="tip">تحريك البن أثناء التبريد يسبب لحاماً بارداً.</p></div><figure><svg viewBox="0 0 620 500" role="img" aria-label="سحب السلك ثم رفع الكاوية"><rect class="sk fill-board" x="60" y="340" width="241" height="34"/><rect class="sk fill-board" x="319" y="340" width="241" height="34"/><rect class="sk fill-metal thin" x="262" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="319" y="333" width="39" height="7"/><path class="sk fill-metal" d="M303 440V185l4-5h6l4 5V440z"/><path class="sk fill-metal" d="M263 333C290 328 301 311 303 271L317 271C319 311 330 328 357 333z"/><g transform="translate(46 -52)"><path class="sk fill-bg" d="M320 328L372 256L404 279z"/><path class="sk fill-metal" d="M372 256L438 164L470 187L404 279z"/><path class="sk fill-board" d="M432 156L488 78L538 114L482 192z"/></g><g transform="translate(-58 -40)"><path class="sk" style="stroke-width:11" d="M100 190Q200 214 290 310"/><path class="sk" style="stroke:var(--metal);stroke-width:6" d="M100 190Q200 214 290 310"/></g><path class="sk red" d="M170 240L95 205M103.8 215.8L95 205L109.0 204.8"/><text class="svg-t" x="120" y="282" text-anchor="middle">① السلك أولاً</text><path class="sk red" d="M390 250L450 180M437.2 185.6L450 180L446.4 193.5"/><text class="svg-t" x="510" y="290" text-anchor="middle">② ثم الكاوية</text><text class="svg-t" x="470" y="425" text-anchor="middle">③ لا تحرّك حتى يبرد</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><div class="step"><div class="txt"><div class="big">5</div><div class="kicker">الخطوة 5 من 5</div><h2>الفحص السريع</h2><p>المفصل الجيد لامع، وشكله مقعّر، ولا يلمس البن المجاور.</p><p class="tip">افحص كل بن قبل الانتقال لما بعده.</p></div><figure><svg viewBox="0 0 620 500" role="img" aria-label="مفصلان جيدان منفصلان"><rect class="sk fill-board" x="60" y="340" width="151" height="34"/><rect class="sk fill-board" x="229" y="340" width="182" height="34"/><rect class="sk fill-board" x="429" y="340" width="131" height="34"/><rect class="sk fill-metal thin" x="172" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="229" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="372" y="333" width="39" height="7"/><rect class="sk fill-metal thin" x="429" y="333" width="39" height="7"/><path class="sk fill-metal" d="M213 440V185l4-5h6l4 5V440z"/><path class="sk fill-metal" d="M413 440V185l4-5h6l4 5V440z"/><path class="sk fill-metal" d="M173 333C200 328 211 311 213 271L227 271C229 311 240 328 267 333z"/><path class="sk fill-metal" d="M373 333C400 328 411 311 413 271L427 271C429 311 440 328 467 333z"/><path class="sk red thin" d="M226 278Q232 318 258 328"/><path class="sk thin dash" d="M272 310H368"/><path class="sk red" style="stroke-width:5" d="M300 110l18 18l34-40"/><text class="svg-t" x="320" y="296" text-anchor="middle">مسافة واضحة</text><text class="svg-t" x="220" y="160" text-anchor="middle">مقعّر</text><text class="svg-t" x="420" y="160" text-anchor="middle">لامع</text><text class="svg-t" x="310" y="460" text-anchor="middle">لا يلمس البن المجاور</text></svg></figure></div></div>
+</section>
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">المقارنة الرئيسية</div><h2>اعرف الخطأ من أول نظرة</h2></header><div class="cmp"><article><figure><svg viewBox="0 40 200 200" role="img" aria-label="المثالي"><rect class="sk fill-board" x="6" y="180" width="85" height="34"/><rect class="sk fill-board" x="109" y="180" width="85" height="34"/><rect class="sk fill-metal thin" x="52" y="173" width="39" height="7"/><rect class="sk fill-metal thin" x="109" y="173" width="39" height="7"/><path class="sk fill-metal" d="M93 232V67l4-5h6l4 5V232z"/><path class="sk fill-metal" d="M53 173C80 168 91 151 93 103L107 103C109 151 120 168 147 173z"/><path class="sk fill-metal" d="M93 104V67l4-5h6l4 5V104z"/></svg></figure><svg class="mark" viewBox="0 0 34 34"><path class="sk" d="M7 18l7 7l14-16"/></svg><h3>المثالي</h3><div class="e">Perfect</div><p>مخروط مقعّر ناعم يحيط بالبن والـ Pad بالتساوي.</p><p class="fix">اتركه كما هو.</p></article><article><figure><svg viewBox="0 40 200 200" role="img" aria-label="الكروي"><rect class="sk fill-board" x="6" y="180" width="85" height="34"/><rect class="sk fill-board" x="109" y="180" width="85" height="34"/><rect class="sk fill-metal thin" x="52" y="173" width="39" height="7"/><rect class="sk fill-metal thin" x="109" y="173" width="39" height="7"/><path class="sk fill-metal" d="M93 232V67l4-5h6l4 5V232z"/><path class="sk fill-metal" d="M55 173C18 160 36 92 100 90C164 92 182 160 145 173z"/><path class="sk fill-metal" d="M93 92V67l4-5h6l4 5V92z"/><path class="sk red thin dash" d="M30 130C30 80 170 80 170 130"/></svg></figure><svg class="mark" viewBox="0 0 34 34"><path class="sk red" d="M9 9l16 16M25 9L9 25"/></svg><h3>الكروي</h3><div class="e">Blob / Excess</div><p>قبة منتفخة، قصدير زائد يخفي ما تحته.</p><p class="fix">اسحب الزائد.</p></article><article><figure><svg viewBox="0 40 200 200" role="img" aria-label="اللحام البارد"><rect class="sk fill-board" x="6" y="180" width="85" height="34"/><rect class="sk fill-board" x="109" y="180" width="85" height="34"/><rect class="sk fill-metal thin" x="52" y="173" width="39" height="7"/><rect class="sk fill-metal thin" x="109" y="173" width="39" height="7"/><path class="sk fill-metal" d="M93 232V67l4-5h6l4 5V232z"/><path class="sk fill-metal" d="M62 167L58 152L70 146L64 131L80 130L78 114L93 118L93 108L108 112L110 122L126 119L122 137L140 140L132 153L142 165z"/><path class="sk thin" d="M76 150l8-6M96 132l9 7M112 152l10-5M90 160l7 3"/><path class="sk red" d="M50 172l12-6M150 172l-9-6"/></svg></figure><svg class="mark" viewBox="0 0 34 34"><path class="sk red" d="M9 9l16 16M25 9L9 25"/></svg><h3>اللحام البارد</h3><div class="e">Cold Joint</div><p>سطح متكتّل وباهت غير مندمج مع الـ Pad.</p><p class="fix">أعد تسخينه مع فلكس.</p></article><article><figure><svg viewBox="0 40 200 200" role="img" aria-label="ناقص قصدير"><rect class="sk fill-board" x="6" y="180" width="85" height="34"/><rect class="sk fill-board" x="109" y="180" width="85" height="34"/><rect class="sk fill-metal thin" x="52" y="173" width="39" height="7"/><rect class="sk fill-metal thin" x="109" y="173" width="39" height="7"/><path class="sk fill-metal" d="M93 232V67l4-5h6l4 5V232z"/><path class="sk fill-metal" d="M93 173h-12q10-6 12-18zM107 173h8q-7-4-8-12z"/><circle class="sk red dash" cx="100" cy="166" r="36"/></svg></figure><svg class="mark" viewBox="0 0 34 34"><path class="sk red" d="M9 9l16 16M25 9L9 25"/></svg><h3>ناقص قصدير</h3><div class="e">Insufficient</div><p>فجوة واضحة حول البن دون تغطية كاملة.</p><p class="fix">سخّن وأضف قليلاً.</p></article><article><figure><svg viewBox="0 40 200 200" role="img" aria-label="جسر لحام"><rect class="sk fill-board" x="6" y="180" width="188" height="34"/><rect class="sk fill-metal thin" x="32" y="173" width="60" height="7"/><path class="sk fill-metal" d="M55 232V67l4-5h6l4 5V232z"/><rect class="sk fill-metal thin" x="108" y="173" width="60" height="7"/><path class="sk fill-metal" d="M131 232V67l4-5h6l4 5V232z"/><path class="sk red fill-metal" style="stroke-width:4" d="M30 173C50 165 52 130 55 104H69C74 140 126 140 131 104H145C148 130 150 165 170 173z"/></svg></figure><svg class="mark" viewBox="0 0 34 34"><path class="sk red" d="M9 9l16 16M25 9L9 25"/></svg><h3>جسر لحام</h3><div class="e">Solder Bridge</div><p>قصدير يربط بنّين متجاورين. خطر شورت.</p><p class="fix">أزل الجسر قبل التشغيل.</p></article></div></div>
+</section>
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">الأمان والتجهيز</div><h2>قبل أن تسخّن الكاوية</h2></header><div class="safety"><div><svg viewBox="0 0 68 68"><path class="sk" d="M8 24q12-10 24 0t24 0M8 38q12-10 24 0t24 0M8 52q12-10 24 0t24 0"/></svg><span><h3>تهوية</h3><p>اعمل في مكان مهوّى ولا تستنشق دخان اللحام.</p></span></div><div><svg viewBox="0 0 68 68"><path class="sk" d="M34 8L62 58H6z"/><path class="sk red" d="M34 28v14M34 50v1"/></svg><span><h3>لا تلمس الرأس</h3><p>الرأس حار جداً. أعد الكاوية إلى حاملها دائماً.</p></span></div><div><svg viewBox="0 0 68 68"><circle class="sk" cx="34" cy="34" r="26"/><path class="sk red" d="M34 18v16l12 8"/></svg><span><h3>وقت قصير على البن</h3><p>لا تُبقِ الكاوية طويلاً على البنات الحساسة، خصوصاً المايك.</p></span></div><div><svg viewBox="0 0 68 68"><ellipse class="sk" cx="34" cy="46" rx="28" ry="12"/><path class="sk thin" d="M18 46q6-14 12 0t12 0t10-2"/><path class="sk" d="M58 8L36 36"/></svg><span><h3>نظّف الرأس</h3><p>امسحه في الإسفنجة النحاسية قبل كل بضعة مفاصل.</p></span></div></div><p class="muted">قصدير <span class="en">60/40</span> يحتوي على الرصاص: اغسل يديك بعد العمل ولا تأكل أثناءه.</p></div>
+</section>
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">السلامة — إسعاف أولي</div><h2>لو لمست رأس المكواة الساخن</h2></header>
+<div class="aid"><div><h3>سوِّ هذا فوراً</h3><ol>
+<li>ضع مكان الحرق تحت <b>ماء جارٍ بارد أو معتدل البرودة</b> من الصنبور من <b>10 إلى 20 دقيقة</b> (الأفضل 20 كاملة).</li>
+<li><b>انزع الخواتم والساعة فوراً</b> قبل التورم.</li>
+<li>بعد التبريد، غطِّه برفق بشاش طبي معقّم غير لاصق أو غلاف بلاستيك نظيف، بدون ضغط ولا لفّ محكم.</li>
+</ol></div><div><h3 class="no">لا تسوِّ هذا</h3><ul>
+<li>لا ثلج ولا ماء مثلّج.</li>
+<li>لا معجون أسنان ولا زيت ولا زبدة ولا قهوة ولا عسل.</li>
+<li>لا تفقع الفقاعات إن ظهرت.</li>
+<li>لا تنقعه ساعات، ولا تعتمد على كاسة ماء ثابتة تسخن بسرعة.</li>
+</ul></div></div>
+<p class="doctor"><b>راجع الطبيب أو الطوارئ فوراً</b> إذا كان الحرق كبيراً، أو عميقاً (جلد أبيض أو متفحّم)، أو ملتفاً حول الإصبع بالكامل، أو أصاب الوجه أو العين، أو ظهرت لاحقاً علامات التهاب (احمرار وتورم يزيدان، أو صديد).</p>
+<a class="back-link" href="../03-circuit/index.html">العودة إلى شرائح تصميم الدائرة الكهربائية ←</a>
+</div>
+</section>
+
+</main>
+<script src="../shared/deck.js"></script>
+</body>
+</html>

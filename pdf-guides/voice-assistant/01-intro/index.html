@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقدمة المساعد الصوتي — Robotism</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+.head p { margin-top:4px; }
+/* الغلاف */
+.cover { display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:40px; height:100%; }
+.cover .sub { font:500 23px var(--tech); color:var(--muted); direction:ltr; text-align:right; margin-top:8px; }
+.cover .goal { margin-top:20px; font-size:19px; line-height:1.6; color:var(--muted); max-width:560px; }
+.stack { position:absolute; bottom:-34px; right:0; left:0; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:22px; font:500 18px var(--tech); direction:ltr; }
+.stack b { width:6px; height:6px; border-radius:50%; background:var(--red); }
+/* التدفق */
+.flow { height:294px; margin-top:10px; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); margin-top:14px; }
+.steps div { padding:12px 16px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); }
+.steps div:first-child { border-right:0; }
+.steps b { font:700 16px var(--tech); color:var(--red); }
+.steps p { font-size:18px; line-height:1.5; }
+/* التقنيات */
+.split { display:grid; grid-template-columns:340px 1fr; gap:72px; height:100%; }
+.rows > div { display:grid; grid-template-columns:330px 1fr; align-items:center; height:108px; border-bottom:1px solid var(--line); gap:14px; }
+.rows > div:first-child { border-top:1px solid var(--line); }
+.rows .en { font-size:23px; font-weight:600; text-align:right; }
+.rows small { display:block; font-size:16.5px; color:var(--muted); margin-top:2px; }
+/* خريطة الأقسام */
+.map { margin-top:12px; }
+.map > div { display:grid; grid-template-columns:78px 250px 1fr; align-items:center; min-height:60px; border-bottom:1px solid var(--line); }
+.map > div.big { min-height:106px; }
+.map .n { font:700 30px var(--tech); color:var(--muted); direction:ltr; text-align:right; }
+.map .big .n { color:var(--red); }
+.map p { line-height:1.5; }
+.map small { display:block; font-size:19px; color:var(--muted); }
+/* الجداول */
+table { width:100%; border-collapse:collapse; margin-top:18px; }
+th { font:600 16px var(--tech); color:var(--muted); text-align:right; padding:0 8px 10px; border-bottom:2px solid var(--text); }
+td { padding:11px 8px; border-bottom:1px solid var(--line); vertical-align:middle; line-height:1.4; }
+td.i { width:56px; font:700 24px var(--tech); color:var(--muted); }
+td .role { display:inline; font-size:16px; font-weight:400; color:var(--muted); margin-right:8px; }
+td .s { display:block; font:500 19px var(--tech); direction:ltr; text-align:right; color:var(--muted); }
+td.p, th.p { width:150px; direction:ltr; text-align:center; font-family:var(--tech); font-variant-numeric:tabular-nums; }
+.note { display:flex; gap:16px; margin-top:22px; border-right:3px solid var(--red); padding-right:18px; }
+/* البرامج */
+.tools { display:grid; grid-template-columns:1fr 1fr; column-gap:72px; margin-top:24px; }
+.tools article { border-top:1px solid var(--line); padding-top:18px; min-height:196px; }
+.tools .num { font:700 46px/1 var(--tech); color:var(--faint); float:left; }
+.tools h3 { direction:ltr; text-align:right; font-family:var(--tech); }
+.tools p { margin-top:8px; }
+/* المجلد */
+.folder { display:grid; grid-template-columns:360px 1fr; gap:56px; margin-top:20px; }
+.tree { height:430px; }
+.files > div { border-bottom:1px solid var(--line); padding:12px 0; min-height:107px; display:grid; grid-template-columns:200px 1fr; align-items:center; gap:14px; }
+.files > div:first-child { border-top:1px solid var(--line); }
+.files code { font-size:21px; text-align:right; }
+.files p { line-height:1.55; }
+/* الإعداد */
+.line { display:grid; grid-template-columns:repeat(4,1fr); margin-top:42px; border-top:2px solid var(--text); }
+.line div { position:relative; padding:26px 0 0 22px; }
+.line div::before { content:""; position:absolute; top:-9px; right:0; width:16px; height:16px; border-radius:50%; background:var(--bg); border:2px solid var(--text); }
+.line div:last-child::before { background:var(--red); border-color:var(--red); }
+.line b { display:block; font:700 52px/1 var(--tech); color:var(--muted); margin-bottom:12px; }
+.line code { display:block; margin-top:8px; text-align:right; font-size:17px; }
+.term { margin-top:34px; background:#0D0F13; color:#F4F6F9; border-radius:10px; overflow:hidden; direction:ltr; }
+.term .top { display:flex; justify-content:space-between; padding:9px 18px; border-bottom:1px solid #262B34; font:500 14px var(--mono); color:#9BA3B0; }
+.term .cmd { padding:18px; font:500 22px var(--mono); }
+.term .cmd span { color:#E51D26; }
+.term-note { margin-top:14px; font-size:17px; color:var(--muted); }
+/* النهاية */
+.end { display:flex; flex-direction:column; justify-content:center; height:100%; }
+/* عدّة التلحيم */
+.kit-alert { margin-top:12px; border-right:3px solid var(--red); padding-right:18px; }
+.kit-alert p { font-size:18px; line-height:1.6; }
+.kit table { margin-top:12px; }
+.kit td { padding:4px 8px; font-size:19px; line-height:1.45; }
+.kit td .s { font-size:16px; }
+.kit-note { margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); }
+.kit-note b { color:var(--text); }
+.quiz-btn { align-self:flex-start; margin-top:30px; background:var(--red); color:#fff; font-weight:700; font-size:21px; padding:12px 34px; border-radius:8px; text-decoration:none; position:relative; z-index:2; }
+</style>
+</head>
+<body>
+<main class="deck" data-guide="المساعد الصوتي — المقدمة" data-assets="../../../assets/">
+
+<section class="slide dark" data-nofoot>
+<div class="ghost">01</div>
+<div class="body"><div class="cover">
+ <div>
+  <div class="kicker">المقدمة — مرجع المشروع</div>
+  <h1>المساعد الصوتي<br>المنزلي الذكي</h1>
+  <div class="redline"></div>
+  <div class="sub">Smart Home AI Voice Assistant<br>ESP32-S3 + Gemini API</div>
+  <p class="goal">الهدف: بناء جهاز مساعد صوتي صغير يوضع على مكتبك — تتكلم معه ويرد عليك بصوت طبيعي من سماعته الخاصة، بينما يعمل الكمبيوتر في الخلفية كسيرفر يشغّل الذكاء الاصطناعي.</p>
+ </div>
+ <div data-logo="full"></div>
+</div>
+<div class="stack"><span>ESP32-S3 SuperMini</span><b></b><span>INMP441 • MAX98357A</span><b></b><span>Gemini 3.5 Flash-Lite</span><b></b><span>FastAPI Server</span><b></b><span>Edge-TTS Voice</span></div>
+</div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">مسار العمل</div><h2>من صوتك إلى رد تسمعه</h2></header>
+<figure class="flow"><svg viewBox="0 0 1136 300" role="img" aria-label="المايك INMP441 يلتقط صوتك ويمرره إلى ESP32-S3 التي ترسله عبر الواي فاي إلى server.py ثم brain.py المتصل بـ Gemini API وEdge-TTS، ثم يرجع الصوت عبر الواي فاي إلى ESP32-S3 ومنها إلى MAX98357A ثم السماعة">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.8"/></marker></defs>
+<g direction="ltr">
+
+<!-- صوتك + مايك INMP441 -->
+<text class="svg-t" x="1106" y="70" text-anchor="middle" style="font-size:14px">صوتك</text>
+<path class="sk red thin" d="M1072 56 Q1064 66 1072 76"/>
+<path class="sk red thin" d="M1082 48 Q1070 66 1082 84"/>
+<text class="svg-m" x="1032" y="28" text-anchor="middle" style="font-size:14px">INMP441</text>
+<rect class="sk fill-bg" x="1023" y="46" width="18" height="34" rx="9"/>
+<path class="sk thin" d="M1027 57 h10 M1027 65 h10"/>
+<path class="sk" d="M1015 68 a17 17 0 0 0 34 0"/>
+<path class="sk" d="M1032 85 v11 M1021 96 h22"/>
+<text class="svg-t" x="1032" y="116" text-anchor="middle" style="font-size:13.5px">المايك</text>
+<path class="sk" d="M1006 76 H912" marker-end="url(#ah)"/>
+
+<!-- ESP32-S3 -->
+<text class="svg-m" x="846" y="28" text-anchor="middle" style="font-size:16px">ESP32-S3</text>
+<rect class="sk fill-bg" x="828" y="45" width="36" height="15" rx="3"/>
+<rect class="sk fill-bg" x="796" y="54" width="100" height="116" rx="8"/>
+<rect class="sk" x="822" y="88" width="48" height="46" rx="3"/>
+<path class="sk thin" d="M796 74h-8 M796 94h-8 M796 114h-8 M796 134h-8 M796 154h-8 M896 74h8 M896 94h8 M896 114h8 M896 134h8 M896 154h8"/>
+
+<!-- خروج الصوت من ESP32-S3 إلى MAX98357A ثم ظهر السماعة -->
+<path class="sk red dash" d="M846 172 V232 H886" marker-end="url(#ah)"/>
+<rect class="sk fill-bg" x="894" y="204" width="104" height="56" rx="6"/>
+<text class="svg-m" x="946" y="237" text-anchor="middle" style="font-size:13px">MAX98357A</text>
+<text class="svg-t" x="946" y="282" text-anchor="middle" style="font-size:13.5px">مضخم الصوت</text>
+<path class="sk red" d="M998 232 H1022" marker-end="url(#ah)"/>
+
+<!-- السماعة: السلك يدخل الخلف الضيق والأمواج تخرج من الفتحة الواسعة -->
+<path class="sk fill-bg" d="M1028 216 h20 l32 -22 v76 l-32 -22 h-20 z"/>
+<path class="sk thin" d="M1048 216 v32"/>
+<path class="sk red" d="M1092 212 Q1106 232 1092 252"/>
+<path class="sk red" d="M1104 200 Q1122 232 1104 264"/>
+<text class="svg-t" x="1054" y="290" text-anchor="middle" style="font-size:13.5px">السماعة</text>
+
+<!-- الواي فاي (إرسال وعودة) -->
+<path class="sk" d="M780 94 H556" marker-end="url(#ah)"/>
+<text class="svg-t" x="668" y="80" text-anchor="middle" style="font-size:13.5px">إرسال الصوت عبر الواي فاي</text>
+<path class="sk thin" d="M652 120 q16-14 32 0 M659 127 q9-8 18 0"/>
+<circle class="fill-red" cx="668" cy="133" r="3"/>
+<path class="sk red dash" d="M556 154 H780" marker-end="url(#ah)"/>
+<text class="svg-t" x="668" y="176" text-anchor="middle" style="font-size:13.5px;fill:var(--red)">عودة الرد الصوتي</text>
+
+<!-- الكمبيوتر: server.py -->
+<rect class="sk fill-bg" x="404" y="76" width="124" height="84" rx="5"/>
+<path class="sk fill-bg" d="M386 178 h160 l-16 -18 h-128 z"/>
+<path class="sk thin" d="M422 102 h46 M422 118 h78 M422 134 h58"/>
+<text class="svg-m" x="466" y="206" text-anchor="middle" style="font-size:17px">server.py</text>
+<text class="svg-t" x="466" y="226" text-anchor="middle" style="font-size:13px;fill:var(--muted)">الكمبيوتر — وسيط الشبكة</text>
+
+<!-- ربط server.py مع brain.py -->
+<path class="sk" d="M396 102 H306" marker-end="url(#ah)"/>
+<path class="sk red dash" d="M306 146 H396" marker-end="url(#ah)"/>
+
+<!-- brain.py: Gemini API ثم Edge-TTS -->
+<text class="svg-m" x="167" y="28" text-anchor="middle" style="font-size:17px">brain.py</text>
+<rect class="sk thin dash fill-bg" x="36" y="42" width="262" height="162" rx="10"/>
+<rect class="sk fill-bg" x="58" y="60" width="218" height="52" rx="6"/>
+<text class="svg-m" x="167" y="83" text-anchor="middle" style="font-size:15px">Gemini API</text>
+<text class="svg-t" x="167" y="102" text-anchor="middle" style="font-size:12.5px">يفهم كلامك ويكتب الرد</text>
+<path class="sk thin" d="M167 112 V132" marker-end="url(#ah)"/>
+<rect class="sk fill-bg" x="58" y="136" width="218" height="52" rx="6"/>
+<text class="svg-m" x="167" y="159" text-anchor="middle" style="font-size:15px">Edge-TTS</text>
+<text class="svg-t" x="167" y="178" text-anchor="middle" style="font-size:12.5px">يحوّل النص إلى صوت</text>
+
+<!-- ملاحظة جانبية لمفتاح .env -->
+<text class="svg-t" x="167" y="228" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">المفتاح السري محفوظ فقط في</text>
+<text class="svg-m" x="167" y="246" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">.env</text>
+
+<!-- مفتاح ألوان الأسهم -->
+<path class="sk" d="M750 282 H704" marker-end="url(#ah)"/>
+<text class="svg-t" x="654" y="287" text-anchor="middle" style="font-size:13px;fill:var(--muted)">إرسال الصوت</text>
+<path class="sk red dash" d="M564 282 H518" marker-end="url(#ah)"/>
+<text class="svg-t" x="456" y="287" text-anchor="middle" style="font-size:13px;fill:var(--red)">عودة الرد الصوتي</text>
+
+</g>
+</svg></figure>
+<div class="steps">
+<div><b>1</b><p>مايك <code>INMP441</code> يلتقط صوتك ويمرّره إلى <code>ESP32-S3</code>.</p></div>
+<div><b>2</b><p><code>ESP32-S3</code> ترسل التسجيل عبر الواي فاي إلى <code>server.py</code> على الكمبيوتر.</p></div>
+<div><b>3</b><p><code>brain.py</code> يمرّره لـ <span class="en">Gemini API</span> ثم يحوّل <code>Edge-TTS</code> الرد لصوت ويرجعه للسيرفر.</p></div>
+<div><b>4</b><p><code>server.py</code> يرجع الصوت عبر الواي فاي إلى <code>ESP32-S3</code> ← <code>MAX98357A</code> ← السماعة.</p></div>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><div class="split">
+<header><div class="kicker">التقنيات الأساسية</div><h2>خمسة عناصر<br>تصنع المساعد</h2><div class="redline"></div><p class="muted">بين الهاردوير والسيرفر والذكاء الاصطناعي، لكل عنصر دور واضح.</p></header>
+<div class="rows">
+<div><span class="en">ESP32-S3 SuperMini</span><p>المتحكم الصغير والواي فاي — يدير المايك والمضخم ويرسل ويستقبل الصوت مع السيرفر.</p></div>
+<div><span class="en">INMP441 + MAX98357A</span><p>عتاد الصوت والسماعة: المايك يلتقط صوتك، والمضخم مع السماعة يشغّلان الرد.<small>(يتصلان بالشريحة رقمياً عبر <span class="en">I2S</span> لنقل الصوت بنقاء)</small></p></div>
+<div><span class="en">Gemini 3.5 Flash-Lite</span><p>النموذج الذي يفهم تسجيلك الصوتي ويصيغ الإجابة النصية.</p></div>
+<div><span class="en">FastAPI (server.py)</span><p>السيرفر المحلي على الكمبيوتر الذي يصل الشريحة بعقل الذكاء الاصطناعي.</p></div>
+<div><span class="en">Edge-TTS</span><p>يحوّل الإجابة النصية إلى صوت طبيعي ليُرسَل مرة أخرى إلى الشريحة.</p></div>
+</div></div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">خريطة الدورة</div><h2>سبعة أقسام، وهذا ما تخرج به</h2></header>
+<div class="map">
+<div><span class="n">01</span><h3>المقدمة</h3><p>فكرة المشروع وهدفه، مسار عمله، قائمة القطع والبرامج، وهيكلة الملفات.</p></div>
+<div><span class="n">02</span><h3>تصميم العقل الذكي</h3><p>بناء السيرفر وعقل بايثون — مع تجربة <b>مؤقتة</b> على اللابتوب فقط للتأكد إن الكود شغّال قبل توصيل القطع.</p></div>
+<div class="big"><span class="n">03</span><h3>تصميم الدائرة الكهربائية</h3><p>دائرة موصولة ومفحوصة على البريد بورد.<small>ملفان للدائرة: <b>التصميم والداتا شيت</b> ثم <b>التوصيل العملي</b>، ودليل إضافي <b>لأساسيات التلحيم</b> قبل البريد بورد.</small></p></div>
+<div><span class="n">04</span><h3>برمجة القطع</h3><p><code>ESP32-S3</code> مبرمجة لالتقاط الصوت عبر المايك، إرساله للسيرفر، واستقبال الرد وتشغيله من السماعة.</p></div>
+<div><span class="n">05</span><h3>التلحيم</h3><p>نقل الدائرة من البريد بورد إلى لوحة ثابتة (<code>Dot PCB</code>) بلحام نظيف.</p></div>
+<div><span class="n">06</span><h3>التصميم الخارجي</h3><p>غلاف يحمي القطع ويحوّل الدائرة إلى جهاز يوضع على المكتب.</p></div>
+<div><span class="n">07</span><h3>النهاية</h3><p>تجربة المشروع بالكامل وأفكار عملية لتطوير مساعدك.</p></div>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">قائمة القطع — 1 من 2</div><h2>قلب الدائرة: الصوت والتحكم</h2></header>
+<table><thead><tr><th>#</th><th>القطعة واسم البحث في المتجر</th><th class="p">AliExpress</th><th class="p">Amazon</th></tr></thead><tbody>
+<tr><td class="i">1</td><td>شريحة المتحكم <span class="role">— تدير القطع والاتصال عبر الواي فاي</span><span class="s">ESP32-S3 SuperMini Development Board</span></td><td class="p">$3–$5</td><td class="p">$8–$12</td></tr>
+<tr><td class="i">2</td><td>مايكروفون رقمي <span class="role">— يلتقط صوتك بجودة واضحة</span><span class="s">INMP441 MEMS I2S Omnidirectional Microphone Module</span></td><td class="p">$1.5–$3</td><td class="p">$6–$9</td></tr>
+<tr><td class="i">3</td><td>مضخم صوت (أمبليفاير) <span class="role">— يقوّي إشارة الصوت لتشغيل السماعة</span><span class="s">MAX98357A I2S 3W Class D Audio Amplifier Breakout</span></td><td class="p">$1.5–$3</td><td class="p">$6–$10</td></tr>
+<tr><td class="i">4</td><td>سبيكر متوافق مع المضخم <span class="role">— تخرج صوت الرد</span><span class="s">Mini 4 Ohm 3W Cavity Speaker with Wire (for MAX98357A)</span></td><td class="p">$1.5–$3</td><td class="p">$6–$9</td></tr>
+<tr><td class="i">5</td><td>مقاومة متغيرة 10K <span class="role">— للتحكم بمستوى الصوت يدوياً</span><span class="s">WH148 B10K 10K Ohm Linear Potentiometer</span></td><td class="p">$0.5–$1.5</td><td class="p">$5–$8<br><small>مجموعة</small></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">قائمة القطع — 2 من 2</div><h2>التركيب والأدوات</h2></header>
+<table><thead><tr><th>#</th><th>القطعة واسم البحث في المتجر</th><th class="p">AliExpress</th><th class="p">Amazon</th></tr></thead><tbody>
+<tr><td class="i">6</td><td>لوحة التجارب (بريدبورد) <span class="role">— للتجربة المؤقتة بدون لحام</span><span class="s">MB-102 400 or 830 Point Solderless Breadboard</span></td><td class="p">$1–$2.5</td><td class="p">$5–$8</td></tr>
+<tr><td class="i">7</td><td>لوحة التثبيت (دوت بورد) <span class="role">— للتثبيت النهائي باللحام</span><span class="s">Double Sided Prototype PCB Perforated Dot Board 5x7cm</span></td><td class="p">$1–$2<br><small>حزمة</small></td><td class="p">$6–$9<br><small>حزمة</small></td></tr>
+<tr><td class="i">8</td><td>كيبل تايب سي للبيانات <span class="role">— تأكد أنه يدعم نقل البيانات (Data) وليس الشحن فقط</span><span class="s">USB Type-C Data Sync and Charging Cable</span></td><td class="p">$1–$2.5</td><td class="p">$5–$8</td></tr>
+<tr><td class="i">9</td><td>أدوات التلحيم كاملة <span class="role">— لتثبيت البنات ونقل الدائرة للدوت بورد</span><span class="s">Soldering Iron Kit + Rosin Core Solder Wire 60/40 + Flux Paste + Brass Sponge</span></td><td class="p">$8–$15</td><td class="p">$18–$28</td></tr>
+</tbody></table>
+<div class="note"><p><b>ملاحظة:</b> الأسعار تقديرية وقد تختلف حسب البائع والشحن. اختر سماعة <span class="en">4 Ohm / 3W (4Ω 3W)</span> لأفضل أداء مع <code>MAX98357A</code>، وتأكد أن كيبل <code>USB Type-C</code> يدعم نقل البيانات.</p></div></div>
+</section>
+
+<section class="slide light">
+<div class="body kit"><header class="head"><div class="kicker">قائمة القطع — أدوات إضافية</div><h2>عدّة التلحيم — في حال لم تملكها</h2></header>
+<div class="kit-alert"><p><b>أول مرة تدخل المجال؟</b> لا تشترِ هذه الأدوات إلا <b>إذا لم تكن تملكها مسبقاً</b>. تقدر تبدأ التصميم والبرمجة الأولية الآن، وستحتاجها عند نقل الدائرة من البريد بورد إلى لوحة <code>Dot PCB</code> الثابتة.</p></div>
+<table><thead><tr><th>#</th><th>القطعة واسم البحث في المتجر</th><th class="p">AliExpress</th><th class="p">Amazon</th></tr></thead><tbody>
+<tr><td class="i">1</td><td>مكواة اللحام (السولدر نفسه) <span class="role">— تصهر القصدير وتثبت القطع</span><span class="s">Adjustable Temperature Soldering Iron 60W</span></td><td class="p">$5–$9</td><td class="p">$13–$20</td></tr>
+<tr><td class="i">2</td><td>أداة إزالة اللحام <span class="role">— تصحح أخطاء اللحام وتنظف الثقوب</span><span class="s">Desoldering Pump / Solder Sucker + Solder Wick</span></td><td class="p">$2–$4</td><td class="p">$7–$11</td></tr>
+<tr><td class="i">3</td><td>القصدير (سلك اللحام) <span class="role">— يُفضّل سمك <span class="en">0.8mm</span> للبنات الصغيرة</span><span class="s">Rosin Core Solder Wire 60/40 - 0.8mm</span></td><td class="p">$2–$4</td><td class="p">$7–$11</td></tr>
+<tr><td class="i">4</td><td>الفلكس <span class="en">(Flux)</span> <span class="role">— ينظف السطح ويمنع اللحام البارد المتكتل</span><span class="s">Rosin Flux Paste  /  No-Clean Flux Pen</span></td><td class="p">$1.5–$3</td><td class="p">$6–$9</td></tr>
+<tr><td class="i">5</td><td>إسفنجة تنظيف رأس المكواة <span class="role">— نحاسية أو سليلوز رطبة</span><span class="s">Brass Wire Tip Cleaner / Cellulose Soldering Sponge</span></td><td class="p">$1–$2.5</td><td class="p">$5–$8</td></tr>
+</tbody></table>
+<p class="kit-note"><b>بديل مؤقت:</b> إسفنجة غسيل الصحون، بشرط أن تكون <b>طبيعية (سليلوز)</b> مبلّلة ومعصورة جيداً وبدون طبقة الجلي الخشنة. تجنّب الإسفنج البلاستيكي/الصناعي تماماً لأنه يذوب ويخرّب الرأس. النحاسية تبقى الأفضل لأنها لا تبرّد الرأس.<br><b>سلامة:</b> قصدير <span class="en">60/40</span> فيه رصاص، فاشتغل بتهوية واغسل يديك بعده.</p>
+</div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">البرامج وبيئة التطوير — 1 من 2</div><h2>ثلاثة برامج نثبّتها + لغة واحدة</h2><p class="muted">خطوات التثبيت واختيار المكتبات مشروحة عملياً في الفيديو.</p></header>
+<div class="tools">
+<article><span class="num">01</span><h3>Visual Studio Code (VS Code)</h3><p>محرر الأكواد الأساسي: تنظيم مجلد المشروع، كتابة وتعديل بايثون، وإدارة السيرفر عبر <span class="en">Terminal</span>.</p></article>
+<article><span class="num">02</span><h3>Python (3.13 / 3.14)</h3><p>لبناء السيرفر المحلي <code>FastAPI</code>، الاتصال بـ <span class="en">Gemini API</span>، وتحويل النص إلى صوت طبيعي عبر <code>edge-tts</code>.</p></article>
+<article><span class="num">03</span><h3>Arduino IDE (v2.x)</h3><p>لتثبيت حزمة <code>ESP32</code>، كتابة كود الشريحة، ورفعه إليها عبر كيبل بيانات <span class="en">USB Type-C</span>.</p></article>
+<article><span class="num">04</span><h3>C/C++ (ESP32 Arduino Core)</h3><p>ليست برنامجاً منفصلاً، بل لغة برمجة الشريحة داخل <code>Arduino IDE</code> للتعامل مع <code>INMP441</code> و<code>MAX98357A</code> والواي فاي.</p></article>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">البرامج وبيئة التطوير — 2 من 2</div><h2>برنامجان للتصميم</h2><p class="muted">تحتاجهما لاحقاً: عند رسم الدائرة ثم عند تصميم الغلاف.</p></header>
+<div class="tools">
+<article><span class="num">05</span><h3>KiCad</h3><p>رسم المخطط الكهربائي وتخطيط توصيلات لوحة اللحام (<code>Dot PCB</code>) قبل التلحيم النهائي.<br><b>مجاني ومفتوح المصدر</b> — يُستخدم في قسم <span class="en">03</span> و<span class="en">05</span>.</p></article>
+<article><span class="num">06</span><h3>SolidWorks</h3><p>تصميم الغلاف الخارجي ثلاثي الأبعاد (<code>3D CAD</code>) وتجهيزه للطباعة ثلاثية الأبعاد.<br><b>مدفوع / نسخة طلابية</b> — يُستخدم في قسم <span class="en">06</span>.</p></article>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">هيكلة المشروع</div><h2>مجلد واحد، أربعة ملفات</h2></header>
+<div class="folder"><figure class="tree"><svg viewBox="0 0 360 430" role="img" aria-label="مجلد SMART_ASSISTANT وفيه أربعة ملفات">
+<g direction="ltr"><path class="sk" d="M20 40h62l14 16h80v56H20z"/><text class="svg-m" x="20" y="140" style="font-size:19px">D:\SMART_ASSISTANT\</text>
+<path class="sk thin" d="M42 156v234M42 196h40M42 260h40M42 324h40M42 390h40"/>
+<path class="sk thin red" d="M90 174h22l10 10v32H90z"/><text class="svg-m" x="138" y="202" style="font-size:18px">.env</text><path class="sk thin" d="M90 238h22l10 10v32H90z"/><text class="svg-m" x="138" y="266" style="font-size:18px">brain.py</text><path class="sk thin" d="M90 302h22l10 10v32H90z"/><text class="svg-m" x="138" y="330" style="font-size:18px">server.py</text><path class="sk thin" d="M90 368h22l10 10v32H90z"/><text class="svg-m" x="138" y="396" style="font-size:18px">test_laptop.py</text></g></svg></figure>
+<div class="files">
+<div><code>.env</code><p><b>خزنة المفاتيح السرية:</b> فيه <code>GEMINI_API_KEY</code> فقط لفصله عن الكود. <b>ملف خاص — لا تشاركه مع أحد ولا ترفعه على GitHub.</b></p></div>
+<div><code>brain.py</code><p><b>العقل ومعالج الصوت:</b> يرسل التسجيل إلى <code>gemini-3.5-flash-lite</code> مع تعليمات الشخصية، ثم يحوّل الرد النصي إلى صوت عبر <code>edge-tts</code> ويجهّزه بصيغة <span class="en">WAV</span> للشريحة.</p></div>
+<div><code>server.py</code><p><b>وسيط الشبكة (FastAPI):</b> يفتح مساراً على الواي فاي مثل <code>/chat</code> يستقبل صوت <span class="en">ESP32-S3</span> ويمرّره إلى <code>brain.py</code>، ثم <b>يُرجِع الصوت إلى الشريحة</b> لتشغّله على السماعة.</p></div>
+<div><code>test_laptop.py</code><p><b>اختبار مؤقت فقط:</b> يفحص الكود والمفتاح عبر مايك وسماعة اللابتوب قبل تركيب الهاردوير — وليس جزءاً من تشغيل الجهاز النهائي.</p></div>
+</div></div></div>
+</section>
+
+<section class="slide light">
+<div class="body"><header class="head"><div class="kicker">إعداد البداية داخل VS Code</div><h2>أربع خطوات وتبدأ</h2></header>
+<div class="line">
+<div><b>1</b><p>أنشئ المجلد وافتحه (في أي مسار يناسبك).</p><code>File &gt; Open Folder</code></div>
+<div><b>2</b><p>فعّل الحفظ التلقائي.</p><code>File &gt; Auto Save</code></div>
+<div><b>3</b><p>أنشئ الملفات الأربعة.</p><code>New File</code></div>
+<div><b>4</b><p>شغّل السيرفر من <span class="en">Terminal</span> بعد كتابة الكود، تثبيت مكتبات بايثون، وإضافة المفتاح في <code>.env</code>.</p></div>
+</div>
+<div class="term"><div class="top"><span>TERMINAL</span><span>D:\SMART_ASSISTANT</span></div><div class="cmd"><span>&gt;</span> python server.py</div></div>
+<p class="term-note">ملاحظة: المسار <code>D:\SMART_ASSISTANT</code> مثال فقط، وخطوات تثبيت المكتبات وإعداد المفتاح مشروحة عملياً في الفيديو.</p>
+</div>
+</section>
+
+<section class="slide dark">
+<div class="ghost">02</div><div class="body"><div class="end"><div class="kicker">التالي</div><h1>تصميم العقل الذكي</h1><div class="redline"></div><p class="muted">نبني <code>brain.py</code> و<code>server.py</code>، ثم نتأكد إنهما شغّالان باختبار سريع و<b>مؤقت</b> على اللابتوب (<code>test_laptop.py</code>) قبل الانتقال للقطع.</p><a class="quiz-btn" href="./quiz.html">مراجعة سريعة</a></div></div>
+</section>
+
+</main>
+<script src="../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* Robotism 3D — يعتمد على متغيرات style.css */
+.v3d-body { margin-top: 10px; min-width: 0; }
+.v3d-warn { border-inline-start: 3px solid var(--accent); padding: 6px 12px; margin-bottom: 10px; font-size: .85rem; color: var(--text); }
+.v3d-stage { position: relative; height: clamp(340px, 62vh, 560px); border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+.v3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.v3d-stage:fullscreen { height: 100%; border: 0; border-radius: 0; }
+.v3d-msg { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 20px; color: var(--muted); }
+.v3d-msg[hidden], .v3d-tip[hidden] { display: none; }
+.v3d-tools { position: absolute; inset-block-end: 8px; inset-inline-end: 8px; display: flex; gap: 6px; }
+.v3d-tools[hidden] { display: none; }
+.v3d-tools .btn { min-height: 34px; padding: 3px 10px; font-size: .8rem; background: var(--bg); }
+.v3d-tip { position: absolute; z-index: 2; max-width: min(300px, 88%); background: var(--bg); border: 1px solid var(--border-hi); border-radius: 10px; padding: 8px 12px; font-size: .82rem; line-height: 1.6; pointer-events: none; direction: rtl; }
+:root[lang="en"] .v3d-tip { direction: ltr; }
+.v3d-tip strong { display: block; }
+.v3d-hint { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.v3d-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .8rem; }
+.v3d-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.v3d-legend i, .v3d-table i { width: 18px; height: 5px; border-radius: 3px; display: inline-block; border: 1px solid var(--border-hi); }
+.v3d-table { margin-top: 10px; }
+.v3d-table summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+.v3d-table > div { overflow-x: auto; }
+.v3d-table table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 8px; }
+.v3d-table th, .v3d-table td { text-align: start; padding: 6px; border-bottom: 1px solid var(--border); }
+.v3d-table td[dir="ltr"] { text-align: right; }
+.v3d-table tbody tr { cursor: pointer; }
+.v3d-table i { margin-inline-end: 6px; }
+/* ---- الاستوديو ووضع الفحص ---- */
+.v3d-stage { background: radial-gradient(120% 90% at 50% 25%, #232a37 0%, #171B24 40%, #0D0F13 100%); color: #F7F8FA; }
+.v3d-tools .btn { background: rgba(13,15,19,.82); color: #F7F8FA; border-color: #343A46; }
+.v3d-msg { color: #9BA3B0; }
+.v3d-name { position: absolute; top: 0; left: 0; pointer-events: none; white-space: nowrap; font: 700 11px/1 var(--tech, sans-serif); padding: 4px 7px; border-radius: 5px; background: rgba(13,15,19,.85); border: 1px solid #343A46; border-bottom: 2px solid #E51D26; }
+.v3d-name[hidden] { display: none; }
+.v3d-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #F7F8FA; stroke: none; }
+.v3d-leads line { stroke: rgba(247,248,250,.55); stroke-width: 1; }
+.v3d-badges { position: absolute; inset: 0; pointer-events: none; }
+.v3d-badges span { position: absolute; top: 0; left: 0; min-width: 34px; text-align: center; font: 700 12px/20px var(--tech, sans-serif); height: 20px; padding: 0 6px; border-radius: 5px; background: #F7F8FA; color: #0D0F13; white-space: nowrap; }
+.v3d-close { position: absolute; top: 8px; left: 8px; min-height: 36px; padding: 4px 12px; font-size: .82rem; }
+.v3d-close[hidden], .v3d-card[hidden] { display: none; }
+.v3d-card { margin-top: 10px; background: #12151c; color: #F7F8FA; border: 1px solid #2a303c; border-radius: 12px; padding: 12px 14px; font-size: .84rem; line-height: 1.6; overflow-y: auto; }
+.v3d-card h4 { font-size: 1rem; border-inline-start: 3px solid #E51D26; padding-inline-start: 8px; }
+.v3d-card p { margin: 6px 0; color: #c3cad6; }
+.v3d-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
+.v3d-card li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid #262c37; }
+.v3d-card li.idle { opacity: .55; }
+.v3d-card li b { font-family: var(--tech, sans-serif); text-align: center; }
+.v3d-card small { display: block; color: #9BA3B0; }
+.v3d-card bdi { display: block; text-align: start; }
+.v3d-card[dir="rtl"] bdi { text-align: right; }
+.v3d-cols { font-size: .72rem; color: #9BA3B0; }
+/* على الشاشات العريضة: البطاقة فوق يمين العرض */
+.v3d-body { position: relative; container-type: inline-size; }
+@container (min-width: 620px) {
+  .v3d-card { position: absolute; margin: 0; right: 10px; width: 272px; height: calc(clamp(340px, 62vh, 560px) - 20px); transform: translateY(calc(-100% - 10px)); }
+}

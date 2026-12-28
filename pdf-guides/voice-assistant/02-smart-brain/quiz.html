@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة سريعة: العقل الذكي — Robotism</title>
+<!-- الخط اختياري: بدون إنترنت يستخدم خط الجهاز ويشتغل الكويز كاملاً -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0D0F13; --panel:#14171D; --line:#262B34; --text:#F4F6F9; --muted:#9BA3B0; --red:#E51D26; --ok:#35C07A; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; line-height:1.7; min-height:100vh; }
+.wm { position:fixed; inset:-30%; z-index:0; transform:rotate(-28deg); direction:ltr; pointer-events:none; user-select:none; display:flex; flex-direction:column; justify-content:space-around; }
+.wm div { white-space:nowrap; font-size:28px; font-weight:600; letter-spacing:.32em; color:rgba(255,255,255,.03); }
+.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+.top > div { max-width:760px; margin:auto; padding:12px 18px; display:flex; align-items:center; gap:10px; }
+.brand { font-weight:700; letter-spacing:.14em; direction:ltr; margin-inline-end:auto; }
+.brand i { color:var(--red); font-style:normal; }
+main { position:relative; z-index:1; max-width:760px; margin:auto; padding:32px 18px 64px; }
+button, .link { font:inherit; cursor:pointer; color:var(--text); background:none; border:1px solid var(--line); border-radius:8px; padding:8px 16px; text-decoration:none; display:inline-block; }
+button:hover, .link:hover { border-color:var(--muted); }
+button:focus-visible, .link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.small { font-size:14px; padding:4px 12px; }
+.primary { background:var(--red); border-color:var(--red); font-weight:700; padding:11px 28px; }
+.kicker { color:var(--red); font-weight:600; font-size:15px; }
+h1 { font-size:clamp(30px,6vw,46px); line-height:1.35; }
+h2 { font-size:clamp(20px,4.2vw,27px); line-height:1.6; margin-top:10px; }
+.redline { width:64px; height:3px; background:var(--red); margin:18px 0; }
+.muted { color:var(--muted); }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.progress { height:3px; background:var(--line); margin-bottom:24px; }
+.progress span { display:block; height:100%; background:var(--red); }
+.options { margin-top:20px; display:grid; gap:10px; }
+.option { display:flex; align-items:center; gap:14px; width:100%; text-align:right; background:var(--panel); padding:13px 16px; }
+.option b { color:var(--muted); min-width:20px; }
+.option:disabled { cursor:default; color:var(--muted); }
+.option.correct { border-color:var(--ok); color:var(--text); }
+.option.correct b { color:var(--ok); }
+.option.wrong { border-color:var(--red); color:var(--text); }
+.option.wrong b { color:var(--red); }
+.feedback { margin-top:20px; background:var(--panel); border-radius:10px; border-right:3px solid var(--ok); padding:16px 18px; }
+.feedback.bad { border-color:var(--red); }
+.feedback.skip { border-color:var(--muted); }
+.feedback strong { display:block; font-size:18px; }
+code { font-family:"JetBrains Mono", Consolas, monospace; font-size:.9em; }
+bdi { unicode-bidi:isolate; }
+.score { display:grid; grid-template-columns:repeat(3,1fr); margin-top:22px; border-block:1px solid var(--line); }
+.score div { text-align:center; padding:16px 4px; }
+.score b { display:block; font-size:40px; line-height:1.2; }
+.summary { list-style:none; margin-top:24px; }
+.summary li { border-bottom:1px solid var(--line); padding:12px 0; display:grid; grid-template-columns:84px 1fr; gap:10px; }
+.summary .tag { font-weight:700; font-size:14px; }
+.summary .correct-t { color:var(--ok); } .summary .wrong-t { color:var(--red); } .summary .skipped-t { color:var(--muted); }
+.summary small { display:block; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<script>
+/* =====================================================================
+   QUIZ_CONFIG — لنسخ الكويز لقسم آخر غيّر هذا الكائن فقط.
+   - كل سؤال فيه خيار واحد correct:true، وكل خيار خاطئ له wrongWhy خاص به.
+   - ما بين العلامتين ` ` يظهر ككود من اليسار لليمين.
+   ===================================================================== */
+const QUIZ_CONFIG = {
+  sectionNumber: "02",
+  sectionTitle: "تصميم العقل الذكي",
+  intro: "مراجعة خفيفة لملفات العقل وطريقة تشغيلها.",
+  guideUrl: "./index.html",   // العودة للدليل
+  skipUrl: "./index.html",    // تخطي الاختبار
+  questions: [
+    {
+      q: "أي ملف هو «العقل» الي يكلم `Gemini` ويحوّل الرد لصوت؟",
+      rightWhy: "`brain.py` يرسل التسجيل ثم يجهّز الرد الصوتي.",
+      options: [
+        { text: "`server.py`", wrongWhy: "`server.py` يستقبل الصوت ويرجعه فقط، أما الكلام مع `Gemini` فداخل `brain.py`." },
+        { text: "`test_laptop.py`", wrongWhy: "`test_laptop.py` يجرّب العقل مؤقتاً، لكن العقل نفسه هو `brain.py`." },
+        { text: "`brain.py`", correct: true },
+        { text: "`.env`", wrongWhy: "`.env` يحفظ المفتاح ولا ينفّذ أي كود، أما المعالجة ففي `brain.py`." }
+      ]
+    },
+    {
+      q: "تبي تغيّر شخصية المساعد وأسلوبه. وش تعدّل؟",
+      rightWhy: "`SYSTEM_PROMPT` هو تعليمات الشخصية.",
+      options: [
+        { text: "`SYSTEM_PROMPT`", correct: true },
+        { text: "`VOICE_NAME`", wrongWhy: "`VOICE_NAME` يغيّر نبرة الصوت فقط، أما أسلوب الكلام ففي `SYSTEM_PROMPT`." },
+        { text: "`port=8000`", wrongWhy: "المنفذ يخص اتصال السيرفر، أما الشخصية فنص داخل `SYSTEM_PROMPT`." },
+        { text: "`GEMINI_API_KEY`", wrongWhy: "المفتاح للدخول إلى الخدمة ولا يحدد الأسلوب؛ الأسلوب من `SYSTEM_PROMPT`." }
+      ]
+    },
+    {
+      q: "تبي صوتاً مختلفاً (مثلاً رجل بدل أنثى). وش تغيّر؟",
+      rightWhy: "`VOICE_NAME` يحدد صوت `edge-tts`.",
+      options: [
+        { text: "`temperature`", wrongWhy: "`temperature` تغيّر تنوّع النص، أما الصوت نفسه فمن `VOICE_NAME`." },
+        { text: "`rate`", wrongWhy: "`rate` تغيّر سرعة الكلام فقط، أما صاحب الصوت فمن `VOICE_NAME`." },
+        { text: "اسم النموذج في `candidates`", wrongWhy: "النموذج يكتب الرد النصي، أما نطقه فيتحدد بـ `VOICE_NAME`." },
+        { text: "`VOICE_NAME`", correct: true }
+      ]
+    },
+    {
+      q: "وين نكتب مفتاح `Gemini`؟",
+      rightWhy: "في `.env` تحت الاسم `GEMINI_API_KEY`.",
+      options: [
+        { text: "داخل `brain.py` مباشرة", wrongWhy: "`.env` يفصل المفتاح عن الكود، أما كتابته في `brain.py` فتكشفه لو شاركت الملف." },
+        { text: "في ملف `.env`", correct: true },
+        { text: "داخل `server.py`", wrongWhy: "`server.py` لا يحتاج المفتاح في نصه؛ يُقرأ من `.env` تلقائياً." },
+        { text: "في كود `ESP32-S3`", wrongWhy: "الشريحة تكلم سيرفرك فقط؛ المفتاح يبقى على الكمبيوتر في `.env`." }
+      ]
+    },
+    {
+      q: "وش الرابط الي تضعه لاحقاً في كود `ESP32-S3`؟",
+      rightWhy: "السيرفر يطبع رابط `/chat` على المنفذ `8000` عند تشغيله.",
+      options: [
+        { text: "`http://127.0.0.1:8000/chat`", wrongWhy: "استخدم IP الكمبيوتر المطبوع، أما `127.0.0.1` فيشير إلى الجهاز نفسه أي الشريحة." },
+        { text: "رابط موقع `Gemini`", wrongWhy: "الشريحة ترسل لسيرفرك على الشبكة، وهو الي يكلم `Gemini` بدالها." },
+        { text: "`http://IP:8000/chat` بعنوان كمبيوترك", correct: true },
+        { text: "مسار ملف `server.py` على القرص", wrongWhy: "الشريحة تتصل عبر الشبكة برابط `http`، وما تقدر تفتح ملفاً على قرصك." }
+      ]
+    },
+    {
+      q: "أي أمر يشغّل السيرفر الفعلي؟",
+      rightWhy: "`python server.py` يشغّل السيرفر.",
+      options: [
+        { text: "`python server.py`", correct: true },
+        { text: "`python test_laptop.py`", wrongWhy: "هذا اختبار مؤقت على اللابتوب، أما السيرفر الدائم فبأمر `python server.py`." },
+        { text: "`python brain.py`", wrongWhy: "`brain.py` دوال يستوردها غيره، أما تشغيل السيرفر فمن `server.py`." },
+        { text: "`pip install fastapi`", wrongWhy: "`pip install` يثبّت المكتبة فقط، والتشغيل يكون بـ `python server.py`." }
+      ]
+    },
+    {
+      q: "ظهر لك الخطأ `ModuleNotFoundError`، وش معناه غالباً؟",
+      rightWhy: "فيه مكتبة ما تثبّتت؛ أعد أمر `pip install`.",
+      options: [
+        { text: "المفتاح غلط", wrongWhy: "هذا الخطأ عن مكتبة ناقصة، أما المفتاح الغلط فيظهر خطأ من `Gemini`." },
+        { text: "المنفذ `8000` مشغول", wrongWhy: "انشغال المنفذ له رسالة عن العنوان المستخدم، أما هذا الخطأ فعن مكتبة ناقصة." },
+        { text: "الواي فاي ضعيف", wrongWhy: "ضعف الشبكة يسبب فشل الاتصال، أما هذا الخطأ فيظهر قبله لأن مكتبة غير مثبّتة." },
+        { text: "مكتبة ناقصة ما تثبّتت", correct: true }
+      ]
+    }
+  ]
+};
+</script>
+
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header class="top"><div>
+  <span class="brand">ROBOTISM<i>.</i></span>
+  <button type="button" class="small" id="mute" aria-pressed="false"></button>
+  <a class="link small" id="skipAll">تخطي الاختبار</a>
+</div></header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  "use strict";
+  const C = QUIZ_CONFIG, app = document.getElementById("app");
+  const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+  let queue = [], pos = 0, results = C.questions.map(() => null);
+
+  /* ---------- الصوت (Web Audio، بدون ملفات) ---------- */
+  let ctx = null, muted = false;
+  try { muted = localStorage.getItem("robotism-quiz-muted") === "1"; } catch (e) {}
+  const SOUNDS = {
+    click: [[420, 0, .06]],
+    right: [[523, 0, .12], [659, .1, .12], [784, .2, .2]],
+    wrong: [[262, 0, .16], [208, .14, .26]],
+    skip:  [[370, 0, .07], [300, .07, .09]],
+    end:   [[392, 0, .12], [523, .12, .12], [659, .24, .12], [784, .36, .34]]
+  };
+  function play(name) {
+    if (muted) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    SOUNDS[name].forEach(([freq, delay, len]) => {
+      const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + len + 0.02);
+    });
+  }
+  const muteBtn = document.getElementById("mute");
+  function paintMute() {
+    muteBtn.textContent = muted ? "الصوت: مكتوم" : "الصوت: شغال";
+    muteBtn.setAttribute("aria-pressed", String(muted));
+  }
+  muteBtn.onclick = () => {
+    muted = !muted;
+    try { localStorage.setItem("robotism-quiz-muted", muted ? "1" : "0"); } catch (e) {}
+    paintMute();
+    play("click");
+  };
+
+  /* ---------- أدوات البناء ---------- */
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) rich(e, text);
+    return e;
+  }
+  function rich(node, text) {
+    String(text).split("`").forEach((part, i) => {
+      if (i % 2) {
+        const b = document.createElement("bdi"), c = document.createElement("code");
+        b.dir = "ltr"; c.textContent = part; b.appendChild(c); node.appendChild(b);
+      } else if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+  function button(cls, text, fn) {
+    const b = el("button", cls, text);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  }
+  function link(cls, text, href) {
+    const a = el("a", cls, text);
+    a.href = href;
+    return a;
+  }
+  function screen(...nodes) {
+    app.replaceChildren(...nodes);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- الشاشات ---------- */
+  function start() {
+    const row = el("div", "row");
+    row.append(
+      button("primary", "ابدأ الاختبار", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "تخطي الاختبار", C.skipUrl)
+    );
+    screen(
+      el("div", "kicker", "القسم " + C.sectionNumber),
+      el("h1", "", C.sectionTitle),
+      el("div", "redline"),
+      el("p", "muted", C.intro),
+      el("p", "muted", C.questions.length + " أسئلة، بدون مؤقت. خذ راحتك."),
+      row
+    );
+  }
+  function run(list) {
+    queue = list;
+    pos = 0;
+    list.forEach(i => { results[i] = null; });
+    question();
+  }
+  function question() {
+    const qi = queue[pos], q = C.questions[qi];
+    const bar = el("div", "progress"), fill = el("span");
+    fill.style.width = (pos / queue.length * 100) + "%";
+    bar.appendChild(fill);
+    const options = el("div", "options"), after = el("div");
+    q.options.forEach((o, n) => {
+      const b = button("option", undefined, () => answer(n));
+      b.append(el("b", "", LETTERS[n]), el("span", "", o.text));
+      options.appendChild(b);
+    });
+    const skip = button("", "تخطي هذا السؤال", () => answer(-1));
+    const row = el("div", "row");
+    row.appendChild(skip);
+    after.appendChild(row);
+    screen(bar, el("div", "kicker", "السؤال " + (pos + 1) + " من " + queue.length), el("h2", "", q.q), options, after);
+
+    function answer(n) {
+      if (results[qi]) return;
+      const right = q.options.findIndex(o => o.correct);
+      const status = n < 0 ? "skipped" : n === right ? "correct" : "wrong";
+      results[qi] = status;
+      play(status === "correct" ? "right" : status === "wrong" ? "wrong" : "skip");
+      [...options.children].forEach((b, k) => {
+        b.disabled = true;
+        if (k === right) b.classList.add("correct");
+        else if (k === n) b.classList.add("wrong");
+      });
+      fill.style.width = ((pos + 1) / queue.length * 100) + "%";
+      const box = el("div", "feedback" + (status === "wrong" ? " bad" : status === "skipped" ? " skip" : ""));
+      box.appendChild(el("strong", "", status === "correct" ? "إجابة صحيحة" : status === "wrong" ? "مو هذي" : "تخطيت السؤال"));
+      if (status !== "correct") box.appendChild(el("p", "", "الإجابة الصحيحة: " + q.options[right].text));
+      box.appendChild(el("p", "", status === "wrong" ? q.options[n].wrongWhy : q.rightWhy));
+      const next = button("primary", pos + 1 < queue.length ? "السؤال التالي" : "عرض النتيجة", () => {
+        pos++;
+        if (pos < queue.length) { play("click"); question(); } else finish();
+      });
+      const r = el("div", "row");
+      r.appendChild(next);
+      after.replaceChildren(box, r);
+      next.focus({ preventScroll: true });
+      r.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function finish() {
+    play("end");
+    const count = s => results.filter(r => r === s).length;
+    const score = el("div", "score");
+    [["correct", "صحيحة"], ["wrong", "خاطئة"], ["skipped", "متخطّاة"]].forEach(([k, label]) => {
+      const d = el("div");
+      d.append(el("b", "", count(k)), el("span", "muted", label));
+      score.appendChild(d);
+    });
+    const names = { correct: "صحيحة", wrong: "خاطئة", skipped: "متخطّاة" };
+    const list = el("ul", "summary");
+    C.questions.forEach((q, i) => {
+      if (!results[i]) return;
+      const li = el("li"), body = el("div");
+      body.append(el("div", "", q.q), el("small", "", "الصحيح: " + q.options.find(o => o.correct).text));
+      li.append(el("span", "tag " + results[i] + "-t", names[results[i]]), body);
+      list.appendChild(li);
+    });
+    const missed = C.questions.map((_, i) => i).filter(i => results[i] !== "correct");
+    const row = el("div", "row");
+    if (missed.length) row.appendChild(button("primary", "إعادة الخاطئة / المتخطّاة فقط (" + missed.length + ")", () => { play("click"); run(missed); }));
+    row.append(
+      button("", "إعادة الاختبار كاملاً", () => { play("click"); run(C.questions.map((_, i) => i)); }),
+      link("link", "العودة إلى الشرائح", C.guideUrl)
+    );
+    screen(
+      el("div", "kicker", "النتيجة — القسم " + C.sectionNumber),
+      el("h1", "", count("correct") + " من " + C.questions.length),
+      score, row, list
+    );
+  }
+
+  /* مفاتيح 1–4 للاختيار */
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const b = app.querySelectorAll(".option")[Number(e.key) - 1];
+    if (b && !b.disabled) b.click();
+  });
+
+  const wm = document.getElementById("wm");
+  for (let r = 0; r < 12; r++) wm.appendChild(el("div", "", Array(14).fill("ROBOTISM").join("      ")));
+  document.getElementById("skipAll").href = C.skipUrl;
+  document.title = "مراجعة سريعة: القسم " + C.sectionNumber + " — Robotism";
+  paintMute();
+  start();
+})();
+</script>
+</body>
+</html>
